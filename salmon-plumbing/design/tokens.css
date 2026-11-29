@@ -1,0 +1,194 @@
+/* Salmon Plumbing & Hot Water · design concept by Arthic AI
+   Tokens in three layers: primitives → semantic → component.
+   Pages and components use ONLY semantic and component tokens; primitives are referenced only here. */
+
+/* ===================== 1. Primitives (raw values) ===================== */
+:root {
+  /* Colour: from their site CSS (#001c3b, #1c458b, #0979be) + paper and a salmon signal */
+  --p-navy-950: #00122a;
+  --p-navy-900: #001c3b;
+  --p-navy-800: #0a2a50;
+  --p-blue-700: #1c458b;
+  --p-blue-500: #0979be;
+  --p-blue-300: #8cc3ea;
+  --p-blue-100: #dce8f4;
+  --p-paper-50: #f6f3ec;
+  --p-paper-100: #ece6da;
+  --p-paper-200: #ddd5c5;
+  --p-white: #ffffff;
+  --p-ink-900: #0e1a2b;
+  --p-ink-600: #4a5668;
+  --p-ink-400: #7d8796;
+  --p-salmon-500: #e2654d;
+  --p-salmon-100: #fbe3dc;
+  --p-green-600: #2e8b57;
+  --p-amber-500: #e9a93b;
+
+  /* Type */
+  --p-font-display: "Archivo", "Arial Narrow", Arial, sans-serif;
+  --p-font-text: "Archivo", "Segoe UI", Roboto, Helvetica, Arial, sans-serif; /* same family, normal width */
+  --p-size-12: .75rem;  --p-size-13: .8125rem; --p-size-14: .875rem; --p-size-16: 1rem;
+  --p-size-18: 1.125rem; --p-size-20: 1.25rem; --p-size-24: 1.5rem; --p-size-32: 2rem;
+  --p-size-48: 3rem; --p-size-64: 4rem; --p-size-96: 6rem;
+
+  /* Space (4px base) */
+  --p-space-1: 4px; --p-space-2: 8px; --p-space-3: 12px; --p-space-4: 16px; --p-space-5: 24px;
+  --p-space-6: 32px; --p-space-7: 48px; --p-space-8: 64px; --p-space-9: 96px; --p-space-10: 144px;
+
+  /* Shape and depth: square, ruled, stamped (no soft blur shadows) */
+  --p-radius-0: 0; --p-radius-1: 2px; --p-radius-2: 4px; --p-radius-round: 999px;
+  --p-rule: 1px;
+  --p-offset-6: 6px 6px 0;
+
+  /* Motion */
+  --p-dur-120: 120ms; --p-dur-200: 200ms; --p-dur-320: 320ms; --p-dur-560: 560ms; --p-dur-900: 900ms; --p-dur-1600: 1600ms;
+  --p-ease-settle: cubic-bezier(.2, .7, .2, 1);
+  --p-ease-inout: cubic-bezier(.45, 0, .2, 1);
+  --p-ease-linear: linear;
+}
+
+/* ===================== 2. Semantic (meaning) ===================== */
+:root {
+  --color-bg: var(--p-paper-50);
+  --color-bg-alt: var(--p-paper-100);
+  --color-surface: var(--p-white);
+  --color-surface-inverse: var(--p-navy-900);
+  --color-surface-inverse-raised: var(--p-navy-800);
+  --color-surface-deep: var(--p-navy-950);
+  --color-text: var(--p-ink-900);
+  --color-text-muted: var(--p-ink-600);
+  --color-text-faint: var(--p-ink-400);
+  --color-text-inverse: var(--p-white);
+  --color-text-inverse-muted: rgba(255, 255, 255, .72);
+  --color-heading: var(--p-navy-900);
+  --color-action: var(--p-navy-900);
+  --color-action-hover: var(--p-blue-700);
+  --color-link: var(--p-blue-700);
+  --color-waterline: var(--p-blue-500);
+  --color-waterline-soft: var(--p-blue-300);
+  --color-tint: var(--p-blue-100);
+  --color-urgent: var(--p-salmon-500);
+  --color-urgent-soft: var(--p-salmon-100);
+  --color-ok: var(--p-green-600);
+  --color-closed: var(--p-amber-500);
+  --color-rule: rgba(14, 26, 43, .14);
+  --color-rule-strong: rgba(14, 26, 43, .32);
+  --color-rule-inverse: rgba(255, 255, 255, .16);
+  --color-focus: var(--p-blue-500);
+
+  --font-heading: var(--p-font-display);
+  --font-body: var(--p-font-text);
+  --font-data: var(--p-font-text); /* v3: no mono; data is set in the text face with tabular figures */
+  --heading-stretch: 112%;          /* Archivo width axis: semi-expanded, like signwriting */
+  --heading-weight: 800;
+  --text-hero: clamp(3rem, 7.2vw, 6.25rem);
+  --text-h2: clamp(2.125rem, 4.4vw, 3.75rem);
+  --text-h3: var(--p-size-20);
+  --text-lead: clamp(1.0625rem, 1.4vw, 1.25rem);
+  --text-body: var(--p-size-16);
+  --text-small: var(--p-size-14);
+  --text-label: var(--p-size-12);
+
+  --space-section: clamp(var(--p-space-9), 12vw, var(--p-space-10));
+  --space-gutter: clamp(20px, 4vw, 40px);
+  --width-page: 1240px;
+
+  --radius-surface: var(--p-radius-0);
+  --radius-control: var(--p-radius-1);
+  --radius-docket: var(--p-radius-2);
+  --radius-dot: var(--p-radius-round);
+  --shadow-stamp: var(--p-offset-6) var(--p-navy-900);
+  --shadow-stamp-inverse: var(--p-offset-6) var(--p-blue-500);
+
+  --motion-fast: var(--p-dur-200);
+  --motion-base: var(--p-dur-320);
+  --motion-reveal: var(--p-dur-900);
+  --motion-draw: var(--p-dur-1600);
+  --ease-out: var(--p-ease-settle);
+  --ease-inout: var(--p-ease-inout);
+}
+
+/* ===================== 3. Component ===================== */
+:root {
+  /* Buttons */
+  --btn-height: 52px;
+  --btn-pad-x: var(--p-space-5);
+  --btn-radius: var(--radius-control);
+  --btn-font: 600 var(--p-size-16)/1 var(--font-body);
+  --btn-primary-bg: var(--color-action);
+  --btn-primary-fg: var(--color-text-inverse);
+  --btn-primary-bg-hover: var(--color-action-hover);
+  --btn-urgent-bg: var(--color-urgent);
+  --btn-urgent-fg: var(--p-white);
+  --btn-line-border: var(--color-rule-strong);
+  --btn-on-dark-bg: var(--p-white);
+  --btn-on-dark-fg: var(--p-navy-900);
+
+  /* Docket (the job sheet) */
+  --docket-bg: var(--p-paper-50);
+  --docket-fg: var(--color-text);
+  --docket-radius: var(--radius-docket);
+  --docket-shadow: var(--shadow-stamp-inverse);
+  --docket-rule: 1px dashed var(--color-rule-strong);
+
+  /* Problem picker */
+  --pick-bg: var(--color-surface);
+  --pick-bg-active: var(--color-surface-inverse);
+  --pick-fg-active: var(--color-text-inverse);
+  --pick-rule: var(--color-rule);
+  --pick-marker: var(--color-waterline);
+
+  /* Tags and labels */
+  --label-font: 500 var(--text-small)/1.45 var(--font-body);
+  --label-track: 0;
+  --tag-urgent-bg: var(--color-urgent-soft);
+  --tag-urgent-fg: #b23f29;
+
+  /* Ruled lists, quotes */
+  --list-rule: 1px solid var(--color-rule);
+  --quote-mark: var(--color-waterline);
+
+  /* Chat drawer / phone */
+  --chat-width: 400px;
+  --chat-radius: var(--radius-docket);
+  --phone-radius: 44px;
+  --wa-bg: #efeae2; --wa-in: #fff; --wa-out: #d9fdd3; --wa-head: #075e54; --wa-text: #111b21; --wa-muted: #667781;
+}
+
+/* ===================== v3.1 · Liquid Glass + iOS springs (floating elements only) ===================== */
+:root {
+  /* primitives */
+  --p-glass-navy: rgba(6, 28, 58, .42);
+  --p-glass-white: rgba(255, 255, 255, .58);
+  --p-glass-solid-navy: #0b2a52;
+  --p-glass-solid-white: #f9fbfd;
+  --p-spring-ios: linear(0.000, 0.073, 0.231, 0.411, 0.579, 0.718, 0.825, 0.902, 0.954, 0.986, 1.004, 1.012, 1.015, 1.014, 1.012, 1.010, 1.007, 1.005, 1.003, 1.002, 1.001, 1.000, 1.000, 1.000, 1.000, 1.000, 1.000); /* damping 0.8, response 0.35 s */
+
+  /* semantic */
+  --glass-blur: 26px;
+  --glass-saturate: 170%;
+  --glass-tint-dark: var(--p-glass-navy);
+  --glass-tint-light: var(--p-glass-white);
+  --glass-solid-dark: var(--p-glass-solid-navy);
+  --glass-solid-light: var(--p-glass-solid-white);
+  --glass-edge: linear-gradient(140deg, rgba(255,255,255,.75) 0%, rgba(255,255,255,.18) 28%, rgba(255,255,255,.04) 55%, rgba(255,255,255,.22) 100%);
+  --glass-edge-light: linear-gradient(140deg, rgba(255,255,255,1) 0%, rgba(255,255,255,.5) 30%, rgba(14,26,43,.08) 60%, rgba(14,26,43,.14) 100%);
+  --glass-inner: inset 0 1px 0 rgba(255,255,255,.28), inset 0 -1px 1px rgba(0,0,0,.10);
+  --glass-lift: 0 10px 30px -12px rgba(0, 14, 32, .45);
+  /* Continuous (squircle) radii: ONLY for the iOS pieces (glass controls, chat panel, phone, body photos). Sections stay square. */
+  --radius-continuous-sm: 14px;
+  --radius-continuous-md: 22px;
+  --radius-continuous-lg: 30px;
+  --radius-continuous-photo: clamp(18px, 2.6vw, 36px); /* ≈ 7% of the short side of the body photos */
+  --radius-glass: var(--radius-continuous-md);
+  --radius-glass-lg: var(--radius-continuous-lg);
+  --photo-lift: 0 26px 50px -30px rgba(0, 14, 32, .5);
+  --radius-capsule: 999px;
+  --ease-spring: var(--p-spring-ios);
+  --dur-spring: .62s;
+
+  /* component */
+  --nav-capsule-height: 60px;
+  --ios-font: -apple-system, "SF Pro Text", "SF Pro Display", system-ui, "Helvetica Neue", Arial, sans-serif;
+}
+@media (max-width: 640px) { :root { --glass-blur: 16px; --glass-saturate: 160%; } }
