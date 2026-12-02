@@ -1,0 +1,77 @@
+{
+  "_about": "Example site.json (Salmon Plumbing). Copy it into <slug>/site.json and change every value; all texts come from the business's own website.",
+  "name": "Salmon Plumbing & Hot Water",
+  "short_name": "SALMON",
+  "tagline_small": "Plumbing & Hot Water",
+  "monogram": "SP",
+  "region": "Brisbane",
+  "official_url": "https://salmonplumbing.com.au/",
+  "official_domain": "salmonplumbing.com.au",
+  "demo_id": "salmon-plumbing-947642",
+  "colors": { "dark": "#001c3b", "line": "#0979be", "accent": "#e2654d" },
+  "hero_pos": "62% 50%",
+  "hero_pos_m": "74% 50%",
+  "rating": { "value": 4.6, "count": null, "url": "https://maps.google.com/?cid=7857633110319986547", "source_note": "salmonplumbing.com.au" },
+  "hero": {
+    "h1_html": "Don't get<br>mucked around.",
+    "lead": "Brisbane plumbers since 1991. On time, tidy and fairly priced.",
+    "after": "Answers in seconds, day or night. It books the job for you."
+  },
+  "finder": {
+    "title": "What's going on?",
+    "sub": "Tap one. We'll tell you what happens next.",
+    "cards": [
+      { "k": "burst", "label": "Burst pipe", "urgent": true, "text": "Turn the water off at the mains, then tell us where you are. Emergencies go first.", "q": "I've got a burst pipe" },
+      { "k": "hot", "label": "No hot water", "text": "For a hot water emergency we're usually with you within the hour, with hot water back the same day.", "q": "I've got no hot water" },
+      { "k": "drain", "label": "Blocked drain", "text": "We look with a camera first, then give you a fixed price.", "q": "I've got a blocked drain" },
+      { "k": "tap", "label": "Leaking tap or toilet", "text": "Our vans carry the parts, so most toilets are fixed on the spot.", "q": "I've got a leaking tap or toilet" }
+    ]
+  },
+  "system": {
+    "h2_html": "<span class=\"nb\">Answers now.</span> <span class=\"thin nb\">Not later.</span>",
+    "chips": [
+      { "icon": "fast", "text": "Replies in seconds, 24/7" },
+      { "icon": "urgent", "text": "Emergency? Tell us here, 24/7" },
+      { "icon": "book", "text": "Books a time that suits you" }
+    ],
+    "banner": "Sorry to hear. Any leak or gas smell? If so, tell me and I'll send the on-call plumber now.",
+    "seed": [
+      { "who": "out", "t": "9:41 pm", "text": "Hot water's cold since this morning. Gas system, Chermside" },
+      { "who": "in", "t": "9:42 pm", "text": "Sorry to hear. Any leak or gas smell? If so, tell me and I'll send the on-call plumber now, 24/7." }
+    ],
+    "live": [
+      { "who": "out", "t": "9:42 pm", "text": "No leak, just cold" },
+      { "who": "in", "t": "9:42 pm", "text": "Then I can book a plumber tomorrow: *7:30am* or *10:00am*?" },
+      { "who": "out", "t": "9:43 pm", "text": "7:30. Mark, 0491 570 157" },
+      { "who": "in", "t": "9:43 pm", "text": "Booked for *Monday 7:30am*. If we're running late, you'll hear 30 minutes ahead." }
+    ]
+  },
+  "story": {
+    "panel": "Since 1991",
+    "alt": "White plumbing van parked on a Brisbane street of Queenslander houses under jacaranda trees",
+    "h2_html": "Local <span class=\"thin\">since 1991.</span>",
+    "lead": "John Salmon started the business in Northgate. It's still local and independent.",
+    "stats": [
+      { "n": "24/7", "t": "Every day of the year" },
+      { "n": "7", "unit": "yrs", "t": "Workmanship warranty" },
+      { "n": "4.6", "t": "Google rating", "src": "shown on salmonplumbing.com.au" }
+    ]
+  },
+  "reviews_source": "salmonplumbing.com.au",
+  "reviews": [
+    { "q": "Great work, professional, responsive", "by": "Peter D" },
+    { "q": "Just got to say Sebastian has been great today – and everything is spotless!", "by": "Lyn C" }
+  ],
+  "final": {
+    "h2_html": "Tell us <span class=\"thin\">what's going on.</span>",
+    "cta": "Ask us now",
+    "line_html": "Emergency? Call <a href=\"tel:+61738622600\">(07) 3862 2600</a>, any time.",
+    "small": "One call-out fee however many visits it takes, a fixed price on drains after a camera check, and you pay when it's done.",
+    "alt": "Brazed copper pipework and a pressure gauge on a navy wall"
+  },
+  "footer_html": "Unit 3/180 Northgate Rd, Northgate QLD 4013. Office Monday to Friday, 7am to 5pm. <a href=\"tel:+61738622600\">(07) 3862 2600</a> for emergencies, any time.",
+  "bubble": {
+    "long": "Hi! Burst pipe, no hot water or a blocked drain? Tell me what's going on and I'll book you in.",
+    "short": "Need a plumber? Ask me here 👋"
+  }
+}

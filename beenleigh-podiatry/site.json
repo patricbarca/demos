@@ -1,0 +1,84 @@
+{
+  "_sources": "All facts and the five testimonials from beenleighpodiatry.com.au (research.json, read 02-12-2026). No Google rating is shown there.",
+  "name": "Beenleigh Podiatry Centre",
+  "short_name": "BEENLEIGH",
+  "tagline_small": "Podiatry Centre",
+  "monogram": "BP",
+  "region": "Beenleigh, Logan",
+  "official_url": "https://beenleighpodiatry.com.au/",
+  "official_domain": "beenleighpodiatry.com.au",
+  "demo_id": "beenleigh-podiatry-centre-caae3b",
+  "colors": { "dark": "#003760", "line": "#2f9aa3", "line_soft": "#68CCD1", "accent": "#F5C60D" },
+  "nav_services": "Treatments",
+  "hero_pos": "68% 50%",
+  "hero_pos_m": "70% 50%",
+  "rating": null,
+  "hero": {
+    "h1_html": "Beenleigh's foot people<br>since 1998.",
+    "lead": "Locally owned podiatry for all ages, with specialists in diabetic foot care. All our podiatrists have been here over 10 years.",
+    "after": "Book in seconds, day or night, even on weekends."
+  },
+  "finder": {
+    "title": "What's bothering you?",
+    "sub": "Tap one. We'll tell you how we help.",
+    "cards": [
+      { "k": "heel", "label": "Heel pain", "text": "We find the cause, like plantar fasciitis or a heel spur, then treat it with shoe advice, taping or orthotics.", "q": "I've got heel pain" },
+      { "k": "nails", "label": "Ingrown toenail", "text": "We treat ingrown toenails here in the clinic. Minor nail surgery is done under local anaesthetic, usually without stitches.", "q": "I've got an ingrown toenail" },
+      { "k": "diabetes", "label": "Diabetic foot care", "text": "A full diabetic foot assessment with a written report back to your GP. We suggest a check at least twice a year.", "q": "I need a diabetic foot check" },
+      { "k": "kids", "label": "Children's feet", "text": "We check how children walk, like in-toeing or tiptoe walking, plus their skin and nails.", "q": "I'd like my child's feet checked" }
+    ]
+  },
+  "system": {
+    "h2_html": "<span class=\"nb\">Book any time.</span> <span class=\"thin nb\">Even on Sunday.</span>",
+    "chips": [
+      { "icon": "fast", "text": "Replies in seconds, any time" },
+      { "icon": "book", "text": "Books with your podiatrist" },
+      { "icon": "chat", "text": "Answers Medicare and HICAPS questions" }
+    ],
+    "lock_day": "Sunday",
+    "lock_time": "8:15",
+    "banner": "Sorry to hear. Have you been to us before? I can book you in this week.",
+    "seed": [
+      { "who": "out", "t": "8:14 pm", "text": "Hi, my toenail's ingrown and really sore. Can someone see me this week?" },
+      { "who": "in", "t": "8:15 pm", "text": "Sorry to hear. Have you been to us before? I can book you in this week." }
+    ],
+    "live": [
+      { "who": "out", "t": "8:15 pm", "text": "Yes, I've seen Scott before" },
+      { "who": "in", "t": "8:15 pm", "text": "Great. Scott has *Tuesday 9:00am* or *Wednesday 2:30pm*. Which suits?" },
+      { "who": "out", "t": "8:16 pm", "text": "Tuesday 9. Kate, 0491 570 158" },
+      { "who": "in", "t": "8:16 pm", "text": "Booked: *Tuesday 9:00am* with Scott. If you have an EPC referral from your GP, bring it for the Medicare rebate." }
+    ]
+  },
+  "story": {
+    "panel": "Since 1998",
+    "alt": "Bright podiatry treatment room with a patient chair, ready for the next appointment",
+    "h2_html": "Local <span class=\"thin\">since 1998.</span>",
+    "lead": "Scott Lenahan started the clinic in 1998. It's still locally owned and operated.",
+    "stats": [
+      { "n": "100+", "t": "Years of combined experience" },
+      { "n": "10", "unit": "yrs+", "t": "Every podiatrist here" },
+      { "n": "2×", "t": "Diabetic checks a year, as we suggest" }
+    ]
+  },
+  "reviews_source": "beenleighpodiatry.com.au",
+  "reviews": [
+    { "q": "The best podiatrist I have ever had. And trust me , I tried few around the world. 5 stars.the best!!!!", "by": "Violettchik S." },
+    { "q": "I now have no calf issues, reduced knee problems, I am walking freely and have lost over 20kgs.", "by": "Owen R." },
+    { "q": "I found your honesty, mannerism and professionalism to be comforting.", "by": "Nicola L." },
+    { "q": "Excellent service great with my son who has ASD joked with him and explained all.", "by": "Brien R." },
+    { "q": "I think Beenleigh Podiatry is a great service, all podiatrist & receptionist are wonderful people, very friendly & helpful.", "by": "Lyn G." }
+  ],
+  "final": {
+    "h2_html": "Book your <span class=\"thin\">next visit.</span>",
+    "cta": "Book now",
+    "line_html": "Prefer to talk? Call <a href=\"tel:+61738078599\">07 3807 8599</a>, Monday to Friday, 8:30 to 5.",
+    "small": "Medicare rebates with an EPC referral, pensioner discounts and HICAPS claims on the spot.",
+    "alt": "Pair of supportive walking shoes and a custom orthotic insole on a timber bench"
+  },
+  "footer_html": "37 Manila St, Beenleigh QLD 4207. Monday to Friday, 8:30am to 5pm. <a href=\"tel:+61738078599\">07 3807 8599</a>.",
+  "system_page_line": "What the clinic sees: every booking from the website chat lands here.",
+  "bubble": {
+    "long": "Hi! Want to book in with one of our podiatrists, or have a question? I can help right now.",
+    "short": "Book an appointment here 👋"
+  }
+}

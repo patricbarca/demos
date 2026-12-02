@@ -1,0 +1,963 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Design concept: keep it out of search results so it never competes with the real business. -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#0E2F50">
+<title>Bayside Foot Clinic · design concept by Arthic AI</title>
+<meta name="description" content="Design concept by Arthic AI for Bayside Foot Clinic, Cleveland, Redlands. Not the official website.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="media/hero.jpg" fetchpriority="high">
+<!-- Design system: design/tokens.css (primitives → semantic → component) + design/components.css. See design/showcase.html -->
+<link rel="stylesheet" href="../shared/tokens.css">
+<link rel="stylesheet" href="../shared/components.css">
+<style>
+  /* Brand palette for this business (build.py, from site.json). Everything else comes from the shared design system. */
+  :root { --p-navy-950: #091f34; --p-navy-900: #0E2F50; --p-navy-800: #21405e; --p-blue-700: #17408a; --p-blue-500: #1F55B8; --p-blue-300: #9ab2df; --p-blue-100: #e0e7f5; --p-salmon-500: #F76C37; --p-salmon-100: #fee9e1; --ov: 10, 33, 56; }
+</style>
+<style>
+  /* ======================= Variant A · v4: five one-screen panels ======================= */
+  :root { --foot-h: 132px; --pad-top: 104px; }
+  html { scroll-behavior: smooth; scroll-snap-type: y mandatory; }
+  html.chat-open { scroll-snap-type: none; }
+  body { overflow-x: clip; font-variant-numeric: tabular-nums; }
+  img { display: block; max-width: 100%; }
+  .wrap { width: 100%; max-width: var(--width-page); margin: 0 auto; padding: 0 var(--space-gutter); }
+
+  .panel { position: relative; height: 100vh; height: 100svh; scroll-snap-align: start; scroll-snap-stop: always; overflow: hidden; display: flex; flex-direction: column; justify-content: center; padding: var(--pad-top) 0 40px; }
+  .panel .h2 { font-size: clamp(34px, 4.2vw, 58px); }
+
+  /* ---------- Floating glass capsule nav ---------- */
+  .hdr { position: fixed; z-index: 50; top: 14px; inset-inline: 0; pointer-events: none; }
+  .hdr .bar { position: relative; pointer-events: auto; display: flex; align-items: center; gap: 24px; height: var(--nav-capsule-height); width: calc(100% - 32px); max-width: 1180px; margin: 0 auto; padding: 0 8px 0 24px; border-radius: var(--radius-capsule); color: #fff; }
+  .hdr.solid .bar { --glass-tint: rgba(var(--ov), .66); }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; line-height: 1; color: inherit; }
+  .brand-mark { flex: none; color: var(--color-urgent); margin-left: -6px; }
+  .brand-txt { display: flex; flex-direction: column; }
+  .brand b { font-family: var(--font-heading); font-stretch: 125%; font-weight: 900; font-size: 20px; letter-spacing: .03em; }
+  .brand small { margin-top: 4px; font-size: 12px; opacity: .75; }
+  .nav { display: flex; gap: 4px; margin-left: auto; font-size: 15px; font-weight: 500; }
+  .nav a { text-decoration: none; padding: 9px 14px; border-radius: var(--radius-capsule); color: inherit; opacity: .88; transition: background-color var(--motion-fast), opacity var(--motion-fast); }
+  .nav a:hover { opacity: 1; background: rgba(255,255,255,.12); }
+  .hdr .ask { min-height: 44px; padding: 0 18px; font-size: 15px; }
+  .menu-btn { display: none; width: 44px; height: 44px; border: 0; border-radius: var(--radius-capsule); background: rgba(255,255,255,.1); color: inherit; cursor: pointer; margin-left: auto; }
+  .menu-btn span { display: block; width: 18px; height: 1.5px; margin: 4px auto; background: currentColor; transition: transform var(--dur-spring) var(--ease-spring), opacity var(--motion-fast); }
+  .menu-btn[aria-expanded="true"] span:nth-child(1) { transform: translateY(5.5px) rotate(45deg); }
+  .menu-btn[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+  .menu-btn[aria-expanded="true"] span:nth-child(3) { transform: translateY(-5.5px) rotate(-45deg); }
+
+  /* ---------- 1 · Hero: full-bleed video ---------- */
+  .hero { color: #fff; background: var(--color-surface-deep); justify-content: flex-end; padding-bottom: clamp(48px, 9vh, 96px); isolation: isolate; }
+  .hero-media { position: absolute; inset: 0; z-index: -2; }
+  .hero-media video, .hero-media img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 68% 50%; }
+  @media (max-width: 620px) { .hero-media img { object-position: 70% 50%; } }
+  .hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(var(--ov),.9) 0%, rgba(var(--ov),.66) 34%, rgba(var(--ov),.12) 62%, rgba(var(--ov),0) 80%), linear-gradient(0deg, rgba(var(--ov),.8) 0%, rgba(var(--ov),0) 40%), linear-gradient(180deg, rgba(var(--ov),.55) 0%, rgba(var(--ov),0) 22%); }
+  .hero .h-hero { color: #fff; margin: 0 0 18px; font-size: clamp(48px, 7.4vw, 104px); }
+  .hero .lead { color: rgba(255,255,255,.86); max-width: 34ch; }
+  .hero-acts { margin-top: 30px; }
+  .cta-main { min-height: 58px; padding: 0 28px; font-size: 17px; }
+  .after { margin: 14px 0 0; font-size: 15px; color: rgba(255,255,255,.78); }
+  .concept-tag { display: inline-flex; margin: 0 0 22px; padding: 7px 13px; border-radius: var(--radius-capsule); font-size: 13px; line-height: 1.2; color: rgba(255,255,255,.92); --glass-tint: rgba(4,24,52,.45); }
+
+  /* ---------- 2 · What's going on? cards that expand into an answer ---------- */
+  .finder .head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 32px; margin-bottom: 28px; }
+  .finder .head p { margin: 0; color: var(--color-text-muted); font-size: 17px; }
+  .deck { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .card { position: relative; height: min(430px, calc(100svh - 330px)); min-height: 220px; border: 0; padding: 0; cursor: pointer; text-align: left; color: #fff; background: var(--tile) center / cover no-repeat, var(--color-surface-inverse); border-radius: var(--radius-continuous-photo); corner-shape: squircle; overflow: hidden; isolation: isolate; box-shadow: var(--photo-lift); transition: transform var(--dur-spring) var(--ease-spring); }
+  .card::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(var(--ov),0) 45%, rgba(var(--ov),.85) 100%); }
+  .card:hover { transform: translateY(-4px) scale(1.01); }
+  .card:active { transform: scale(.97); transition-duration: .15s; }
+  .card .label { position: absolute; left: 18px; right: 18px; bottom: 16px; color: #fff; font-family: var(--font-heading); font-stretch: 106%; font-weight: 700; font-size: clamp(18px, 1.7vw, 24px); line-height: 1.15; }
+  .card .label i { display: inline-block; width: 9px; height: 9px; margin-right: 9px; border-radius: 50%; background: var(--color-urgent); vertical-align: 2px; }
+  .card .hint { position: absolute; top: 14px; right: 14px; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; --glass-tint: rgba(255,255,255,.25); }
+  /* The expanded answer: springs out of the tapped card and fills the deck */
+  .detail { position: absolute; inset: 0; z-index: 5; display: grid; align-content: end; gap: 16px; padding: clamp(22px, 3vw, 40px); color: #fff; border-radius: var(--radius-continuous-photo); corner-shape: squircle; overflow: hidden; isolation: isolate; background: var(--tile) center / cover no-repeat, var(--color-surface-inverse); box-shadow: var(--photo-lift); transform-origin: var(--ox, 50%) var(--oy, 50%); transform: scale(.3); opacity: 0; pointer-events: none; transition: transform var(--dur-spring) var(--ease-spring), opacity .2s; }
+  .detail::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(var(--ov),.9) 0%, rgba(var(--ov),.6) 50%, rgba(var(--ov),.2) 100%); }
+  .detail.open { transform: none; opacity: 1; pointer-events: auto; }
+  .detail h3 { margin: 0; font-family: var(--font-heading); font-stretch: 110%; font-weight: 800; font-size: clamp(28px, 3.4vw, 46px); letter-spacing: -.02em; line-height: 1; }
+  .detail p { margin: 0; max-width: 40ch; font-size: clamp(16px, 1.5vw, 20px); line-height: 1.45; color: rgba(255,255,255,.9); }
+  .detail .acts { display: flex; flex-wrap: wrap; gap: 10px; }
+  .detail .close { position: absolute; top: 14px; right: 14px; width: 40px; height: 40px; border: 0; border-radius: 50%; display: grid; place-items: center; cursor: pointer; color: #fff; --glass-tint: rgba(255,255,255,.2); }
+
+  /* ---------- 3 · The system ---------- */
+  .sys { background: var(--color-surface-inverse); color: #fff; }
+  .sys .grid { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: clamp(32px, 6vw, 96px); align-items: center; }
+  .sys .h2 { color: #fff; }
+  .was { margin: 18px 0 0; color: rgba(255,255,255,.72); font-size: 16px; }
+  .was s { text-decoration-color: var(--color-urgent); text-decoration-thickness: 2px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; margin: 28px 0 0; padding: 0; list-style: none; }
+  .chips li { display: inline-flex; align-items: center; gap: 10px; padding: 11px 16px 11px 12px; border-radius: var(--radius-capsule); font-size: 15px; font-weight: 500; --glass-tint: rgba(255,255,255,.08); }
+  .chips svg { color: var(--color-waterline-soft); flex: none; }
+  .chips li.urgent svg { color: var(--color-urgent); }
+  .sys .acts { margin-top: 30px; display: flex; flex-wrap: wrap; gap: 12px; }
+  .sys .owner-link { color: #fff; text-decoration: none; }
+  .sys .iphone { --pw: min(300px, calc((100svh - 190px) * 9 / 19.5)); }
+  /* ---------- After a booking: shortcut to the owner's system (its own page) ---------- */
+  .drawer-bar .see-diary { width: auto; height: 32px; padding: 0 12px; border-radius: 16px; margin-left: auto; white-space: nowrap; font: inherit; font-size: 13px; font-weight: 600; background: #fff; color: var(--color-heading); }
+  .ios-nav .av { color: var(--color-urgent); }
+  .ios-banner .app.sender { position: relative; overflow: visible; border-radius: 50%; background: var(--color-surface-inverse); color: var(--color-urgent); }
+  .ios-banner .app.sender .mk { width: 8cqw; height: 8cqw; }
+  .ios-banner .app.sender .badge { position: absolute; right: -1.2cqw; bottom: -1.2cqw; width: 5.2cqw; height: 5.2cqw; border-radius: 1.4cqw; display: grid; place-items: center; background: linear-gradient(180deg, #5cdb6c, #25b33f); box-shadow: 0 0 0 .6cqw rgba(36,50,72,.9); -webkit-line-clamp: none; opacity: 1; }
+  .ios-banner .app.sender .badge svg { width: 3.4cqw; height: 3.4cqw; }
+  .ios-banner { cursor: pointer; font: inherit; text-align: left; }
+  .ios-banner .txt { display: block; overflow: visible; -webkit-line-clamp: none; opacity: 1; font-size: inherit; line-height: inherit; }
+  .ios-banner .txt > span { display: -webkit-box; }
+
+  /* ---------- 4 · Story ---------- */
+  .story .grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: clamp(28px, 5vw, 72px); align-items: center; }
+  .story .photo { margin: 0; }
+  .story .photo img { width: 100%; aspect-ratio: 16 / 10; max-height: calc(100svh - 220px); object-fit: cover; }
+  .story .lead { margin-top: 14px; }
+  .story .stats { grid-template-columns: repeat(3, 1fr); margin-top: 26px; border-bottom: 0; }
+  .story .stat .n { font-size: clamp(36px, 3.6vw, 52px); }
+  .story .quote { margin-top: 26px; }
+  .story .quote blockquote { font-size: clamp(20px, 1.8vw, 26px); }
+
+
+  /* ---------- Reviews row: glass squircle cards that rotate on their own ---------- */
+  .story .grid { grid-template-rows: auto auto; }
+  .story .photo img { max-height: calc(100svh - 430px); }
+  .reviews { grid-column: 1 / -1; min-width: 0; margin-top: clamp(18px, 3vh, 32px); }
+  .rev-track { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; padding: 4px 2px 10px; outline: none; }
+  .rev-track::-webkit-scrollbar { display: none; }
+  .rev { flex: 0 0 calc((100% - 28px) / 3); margin: 0; scroll-snap-align: start; padding: 18px 20px; border-radius: var(--radius-continuous-md); --glass-tint: rgba(255,255,255,.7); display: flex; flex-direction: column; justify-content: space-between; gap: 10px; min-height: 118px; }
+  .rev blockquote { margin: 0; font-family: var(--font-heading); font-weight: 500; font-size: 16px; line-height: 1.4; color: var(--color-heading); }
+  .rev blockquote::before { content: "\201C"; color: var(--color-waterline); }
+  .rev blockquote::after { content: "\201D"; color: var(--color-waterline); }
+  .rev figcaption { font-size: 13.5px; font-weight: 600; color: var(--color-text-muted); }
+  .rev-ctl { display: flex; align-items: center; gap: 10px; margin-top: 4px; }
+  .rev-src { margin-right: auto; font-size: 13px; color: var(--color-text-faint); }
+  .rev-count { font-size: 13px; color: var(--color-text-muted); font-variant-numeric: tabular-nums; min-width: 3.2em; text-align: right; }
+  .rev-btn { width: 36px; height: 36px; border: 0; border-radius: 50%; display: grid; place-items: center; cursor: pointer; color: var(--color-heading); }
+  @media (max-width: 1020px) { .rev { flex-basis: calc((100% - 14px) / 2); } }
+  @media (max-width: 620px) {
+    .story .photo img { aspect-ratio: 16 / 9; }
+    .reviews { margin-top: 16px; }
+    .rev { flex-basis: 86%; min-height: 0; padding: 14px 16px; }
+    .rev blockquote { font-size: 15px; }
+    .rev-btn { display: none; }
+    .rev-src { font-size: 12.5px; }
+  }
+  @media (max-width: 620px) and (max-height: 700px) {
+    .story .photo img { aspect-ratio: 16 / 6; }
+    .panel.story { padding-bottom: 12px; }
+    .story .h2 { margin-bottom: 10px; }
+    .reviews { margin-top: 12px; }
+    .rev-ctl { display: none; } /* iPhone SE: swipe + autoplay only; the counter returns on taller phones */
+    .story .stats { margin-top: 10px; }
+    .story .stat .n { font-size: 28px; }
+  }
+
+  /* ---------- 5 · Close + compact footer, one screen ---------- */
+  .final { background: var(--color-surface-inverse); color: #fff; padding-bottom: 0; justify-content: flex-start; }
+  .final > .wrap.rv { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+  .final .h2 { color: #fff; max-width: 16ch; }
+  .final .acts { margin-top: 30px; }
+  .final > .wrap p { margin: 18px 0 0; color: rgba(255,255,255,.8); font-size: 16px; max-width: 60ch; }
+  .final a { color: #fff; }
+  footer { flex: none; height: var(--foot-h); overflow: hidden; background: var(--color-surface-deep); color: rgba(255,255,255,.72); font-size: 14px; display: flex; align-items: center; }
+  footer .wrap { display: grid; gap: 8px; }
+  footer p { margin: 0; }
+  footer a { color: #fff; text-decoration: none; }
+  footer .note b { color: #fff; font-weight: 600; }
+  footer .note .more { }
+
+  /* ---------- Floating: progress dots, Ask now, chat drawer ---------- */
+  .dots { position: fixed; z-index: 45; right: 14px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 12px; }
+  .dots button { width: 8px; height: 8px; padding: 0; border: 0; border-radius: 50%; background: rgba(255,255,255,.45); box-shadow: 0 0 0 1px rgba(var(--ov),.18); cursor: pointer; transition: transform var(--dur-spring) var(--ease-spring), background-color var(--motion-fast); }
+  .dots button[aria-current="true"] { background: #fff; transform: scale(1.5); }
+  .dots.on-light button { background: rgba(var(--ov),.3); box-shadow: 0 0 0 1px rgba(255,255,255,.4); }
+  .dots.on-light button[aria-current="true"] { background: var(--color-heading); }
+  /* Chat button: always visible bottom right, with a short greeting bubble */
+  .launcher { position: fixed; z-index: 60; right: 24px; bottom: 24px; width: 62px; height: 62px; border: 0; border-radius: 50%; display: grid; place-items: center; cursor: pointer; background: var(--color-heading); color: #fff; box-shadow: 0 10px 28px rgba(var(--ov), .38), 0 0 0 3px rgba(255,255,255,.9); transition: transform var(--dur-spring) var(--ease-spring), opacity .2s; }
+  .launcher:hover { transform: scale(1.06); }
+  .launcher:active { transform: scale(.94); }
+  .launcher:focus-visible { outline: 3px solid var(--color-urgent); outline-offset: 3px; }
+  .launcher svg { width: 28px; height: 28px; }
+  .launcher .live { position: absolute; top: 3px; right: 3px; width: 14px; height: 14px; border-radius: 50%; background: #25d366; box-shadow: 0 0 0 2.5px var(--color-heading); }
+  html.chat-open .launcher, html.chat-open .chat-bubble { opacity: 0; pointer-events: none; }
+  .chat-bubble { position: fixed; z-index: 60; right: 24px; bottom: 98px; width: min(290px, calc(100vw - 48px)); padding: 14px 40px 14px 16px; border-radius: 18px 18px 4px 18px; background: #fff; color: var(--color-heading); box-shadow: 0 12px 32px rgba(var(--ov), .22); font-size: 15px; line-height: 1.4; cursor: pointer; text-align: left; border: 0; font-family: inherit; transform-origin: 100% 100%; animation: bubble-in .45s var(--ease-spring) both; }
+  .chat-bubble b { display: block; margin-bottom: 2px; font-size: 13px; color: var(--color-text-muted); font-weight: 600; }
+  .chat-bubble .x { position: absolute; top: 8px; right: 8px; width: 26px; height: 26px; border: 0; border-radius: 50%; background: rgba(var(--ov),.07); color: var(--color-heading); cursor: pointer; display: grid; place-items: center; }
+  .chat-bubble[hidden] { display: none; }
+  .chat-bubble .short { display: none; }
+  .rev-ctl { padding-right: 84px; } /* room for the round chat button */
+  @keyframes bubble-in { from { opacity: 0; transform: translateY(10px) scale(.9); } }
+  .scrim { position: fixed; inset: 0; z-index: 70; background: rgba(var(--ov),.5); opacity: 0; transition: opacity var(--motion-base); }
+  .scrim.open { opacity: 1; }
+  .drawer { position: fixed; z-index: 71; right: 24px; bottom: 24px; width: min(var(--chat-width), calc(100vw - 32px)); height: min(680px, calc(100dvh - 48px)); display: flex; flex-direction: column; padding: 8px; border-radius: var(--radius-glass-lg); --glass-tint: rgba(var(--ov), .58); transform: translateY(24px) scale(.97); transform-origin: 100% 100%; opacity: 0; transition: transform var(--dur-spring) var(--ease-spring), opacity .2s; }
+  .drawer.open { transform: none; opacity: 1; }
+  .drawer-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 2px 2px 8px 12px; color: #fff; font-size: 14px; font-weight: 500; }
+  .drawer-bar button { width: 36px; height: 36px; border: 0; border-radius: 50%; background: rgba(255,255,255,.14); color: #fff; cursor: pointer; display: grid; place-items: center; }
+  .drawer iframe { flex: 1; width: 100%; border: 0; display: block; border-radius: calc(var(--radius-glass-lg) - 8px); background: var(--wa-bg); }
+
+  /* ---------- Glass shine that follows the pointer ---------- */
+  .shine::after { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; corner-shape: inherit; background: radial-gradient(140px circle at var(--mx, 50%) var(--my, 0%), rgba(255,255,255,.38), rgba(255,255,255,0) 65%); opacity: 0; transition: opacity .25s; pointer-events: none; }
+  .shine:hover::after, .shine.touching::after { opacity: 1; }
+  .card.shine::after { z-index: 0; background: radial-gradient(220px circle at var(--mx, 50%) var(--my, 0%), rgba(255,255,255,.22), rgba(255,255,255,0) 65%); }
+
+  /* ---------- Entrance per panel: fade + 12px rise on an iOS spring ---------- */
+  .rv { opacity: 0; transform: translateY(12px); transition: opacity .45s ease-out, transform var(--dur-spring) var(--ease-spring); transition-delay: var(--d, 0s); }
+  .rv.in, .no-js .rv { opacity: 1; transform: none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .rv { opacity: 1; transform: none; transition: none; }
+    .detail { transition: opacity .01s; transform: none; }
+    .card, .launcher, .drawer, .dots button { transition: none; }
+  }
+
+  /* ---------- Short desktops (e.g. 1366×768) ---------- */
+  @media (min-width: 621px) and (max-height: 800px) {
+    :root { --pad-top: 92px; --foot-h: 116px; }
+    .hero .h-hero { font-size: clamp(44px, 6.4vw, 84px); }
+    .sys .chips { margin-top: 18px; }
+    .story { padding-bottom: 20px; }
+    .story .photo img { max-height: calc(100svh - 410px); }
+    .story .lead { display: none; }
+    .rev { min-height: 0; padding: 14px 18px; }
+  }
+
+  /* ---------- Tablet ---------- */
+  @media (max-width: 1020px) {
+    .nav { display: none; }
+    .menu-btn { display: block; margin-left: 0; }
+    .hdr .ask { margin-left: auto; }
+    .nav.open { display: flex; position: absolute; top: calc(100% + 10px); left: 0; right: 0; flex-direction: column; gap: 2px; padding: 10px; border-radius: var(--radius-glass-lg); background: rgba(var(--ov), .86); -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate)); backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate)); box-shadow: var(--glass-inner), var(--glass-lift); }
+    .nav.open a { padding: 14px 16px; font-size: 17px; opacity: 1; }
+    .deck { grid-template-columns: 1fr 1fr; }
+    .card { height: min(260px, calc((100svh - 300px) / 2)); }
+    .sys .grid { grid-template-columns: 1fr auto; }
+    .story .grid { grid-template-columns: 1fr; }
+    .story .photo img { max-height: 34svh; }
+  }
+
+  /* ---------- Phone ---------- */
+  @media (max-width: 620px) {
+    :root { --pad-top: 80px; --foot-h: 178px; }
+    .panel { padding-bottom: 22px; }
+    .final { padding-bottom: 0; }
+    .wrap { padding: 0 20px; }
+    .panel .h2 { font-size: clamp(30px, 8.6vw, 36px); line-height: 1.02; }
+    .hdr { top: 8px; }
+    .hdr .bar { width: calc(100% - 20px); height: 56px; gap: 10px; padding: 0 6px 0 18px; }
+    .brand b { font-size: 18px; }
+    .hdr .ask { display: none; }
+    .menu-btn { margin-left: auto; }
+    .hero { padding-bottom: 28px; }
+    .hero-media video { object-position: 74% 50%; }
+    .hero::before { background: linear-gradient(0deg, rgba(var(--ov),.95) 0%, rgba(var(--ov),.82) 46%, rgba(var(--ov),.25) 78%, rgba(var(--ov),.55) 100%); }
+    .hero .h-hero { font-size: clamp(40px, 12vw, 50px); margin-bottom: 14px; }
+    .hero .lead { font-size: 16px; }
+    .hero-acts .btn { width: 100%; }
+    .concept-tag { font-size: 12.5px; margin-bottom: 16px; }
+    .finder .head { margin-bottom: 18px; }
+    .finder .head p { display: none; }
+    .deck { gap: 10px; }
+    .card { height: min(200px, calc((100svh - 250px) / 2)); min-height: 0; }
+    .card .label { left: 14px; right: 14px; bottom: 12px; font-size: 16px; }
+    .card .hint { display: none; }
+    .detail { padding: 20px; gap: 12px; }
+    .detail h3 { font-size: 28px; }
+    .detail p { font-size: 16px; }
+    .detail .acts .btn { width: 100%; }
+    .sys .grid { grid-template-columns: 1fr; justify-items: center; text-align: center; gap: 18px; }
+    .sys .was, .sys .chips, .sys .acts { display: none; }
+    .sys .iphone { --pw: min(76vw, calc((100svh - 190px) * 9 / 19.5)); }
+    .story .grid { gap: 0; }
+    .story .copy { display: contents; }
+    .story .h2 { order: -2; margin-bottom: 16px; }
+    .story .photo { order: -1; }
+    .story .photo img { aspect-ratio: 16 / 10; max-height: none; }
+    .story .lead { display: none; }
+    .story .stats { margin-top: 18px; }
+    .story .stat { padding: 14px 8px 0 0 !important; }
+    .story .stat + .stat { padding-left: 10px !important; }
+    .story .stat .n { font-size: 34px; }
+    .story .stat .t { font-size: 13px; line-height: 1.3; margin-top: 6px; }
+    .story .quote { margin-top: 18px; }
+    .story .quote blockquote { font-size: 20px; }
+    .final .acts .btn { width: 100%; }
+    .final .pricing-line { display: none; }
+    footer { font-size: 13.5px; align-items: flex-start; padding-top: 16px; }
+    footer .note .more { display: none; }
+    .dots { right: 6px; gap: 10px; }
+    .dots button { width: 6px; height: 6px; }
+    .launcher { right: 16px; bottom: 16px; width: 56px; height: 56px; }
+    .chat-bubble { right: 82px; bottom: 22px; width: auto; max-width: calc(100vw - 104px); padding: 10px 36px 10px 14px; border-radius: 16px 16px 4px 16px; font-size: 14px; white-space: nowrap; }
+    .chat-bubble b, .chat-bubble .long { display: none; }
+    .chat-bubble .short { display: inline; }
+    .chat-bubble .x { top: 50%; transform: translateY(-50%); width: 22px; height: 22px; }
+    .drawer { right: 6px; bottom: 6px; width: calc(100vw - 12px); height: calc(100dvh - 12px); }
+  }
+  @media (max-width: 620px) and (max-height: 700px) {
+    .after { display: none; }
+    .hero .h-hero { font-size: 40px; }
+    .concept-tag { margin-bottom: 12px; }
+  }
+
+  /* ======================= v5 · visual fixes (29-11) ======================= */
+  /* 1 · Card photos are real <img>: they decode with the page, so no card is ever an empty navy block */
+  .card { background: var(--color-surface-inverse); }
+  .card .tile { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; }
+
+  /* 2 · iPhone: the notification sits under the lock-screen clock, like iOS */
+  .ios-banner { top: 56cqw; }
+
+  /* 3 · Header: light glass with navy text over the light panels */
+  .hdr.on-light .bar { --glass-tint: rgba(255,255,255,.72); --glass-rim: var(--glass-edge-light); color: var(--color-heading); }
+  .hdr.on-light .ask { --glass-tint: var(--color-heading); color: #fff; }
+  .hdr.on-light .menu-btn, .hdr.on-light .nav a:hover { background: rgba(var(--ov),.08); }
+  .lowfx .hdr.on-light .bar { background: var(--glass-solid-light); }
+  .nav.open { color: #fff; }
+
+
+  /* 8 · Hero: smaller headline clear of the valve; the concept note moves under the button, small */
+  @media (min-width: 621px) {
+    .hero .h-hero { font-size: clamp(44px, 5.6vw, 80px); }
+    .hero-media video { object-position: 100% 50%; }
+  }
+  .concept-note { margin: 18px 0 0; font-size: 12.5px; color: rgba(255,255,255,.55); }
+
+  /* 10 · "7 yrs" on one baseline, same colour */
+  .stat .n .u { font-size: .42em; font-weight: 700; letter-spacing: 0; margin-left: .14em; color: inherit; }
+
+  /* 4 · Close: copy left, copper photo right */
+  .final > .wrap.fin-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: clamp(28px, 5vw, 72px); align-items: center; align-content: center; }
+  .fin-photo { margin: 0; }
+  .fin-photo img { width: 100%; aspect-ratio: 4 / 3; max-height: calc(100svh - var(--foot-h) - var(--pad-top) - 60px); object-fit: cover; border-radius: var(--radius-continuous-photo); corner-shape: squircle; box-shadow: var(--photo-lift); }
+  .final .pricing-line { font-size: 15px; color: rgba(255,255,255,.66); }
+
+  /* 7 · Bigger tap areas for the footer and phone links (no layout shift) */
+  footer a, .final a[href^="tel"] { display: inline-block; padding: 12px 4px; margin: -12px -4px; }
+
+  @media (max-width: 620px) {
+    /* 2 · Smaller phone so the panel fits one screen */
+    .sys .iphone { --pw: min(62vw, calc((100svh - 250px) * 9 / 19.5)); }
+    /* 5 · Bigger cards, less empty space above the title */
+    .card { height: min(270px, calc((100svh - 240px) / 2)); }
+    /* 7 · No side dots on phones (tiny targets over the photos) */
+    .dots { display: none; }
+    /* 9 · Reviews: card height fits the quote; arrows back at 44 px */
+    .rev-track { align-items: flex-start; }
+    .rev { justify-content: flex-start; gap: 12px; }
+    .rev-btn { display: grid; width: 44px; height: 44px; }
+    /* 4 · Close: photo on top, price line back */
+    .final > .wrap.fin-grid { grid-template-columns: 1fr; gap: 20px; }
+    .fin-photo { order: -1; }
+    .fin-photo img { aspect-ratio: 16 / 9; max-height: 24svh; }
+    .final .pricing-line { display: block; font-size: 14px; }
+    .final .acts { margin-top: 20px; }
+    .final > .wrap p { margin-top: 14px; }
+  }
+  @media (max-width: 620px) and (max-height: 700px) {
+    .fin-photo { display: none; }
+    .card { height: calc((100svh - 220px) / 2); }
+  }
+  @media (min-width: 621px) and (max-height: 800px) {
+    .hero .h-hero { font-size: clamp(44px, 5.4vw, 72px); }
+  }
+
+  /* ---------- Copy and hero fixes (2-12) ---------- */
+  .nb { white-space: nowrap; }
+  /* Desktop: the title stops before the brass handwheel (the video is cropped from the right, so the wheel starts near 50vw - the scene's width) */
+  @media (min-width: 621px) { .hero .h-hero { font-size: clamp(38px, 4.5vw, 76px); } }
+  @media (min-width: 621px) and (max-height: 800px) { .hero .h-hero { font-size: clamp(38px, 4.5vw, 64px); } }
+
+  /* ---------- Google rating pill (30-11) ---------- */
+  .gpill { position: relative; display: inline-flex; align-items: center; gap: 12px; margin: 0 0 22px; padding: 9px 20px 9px 13px; min-height: 44px; border-radius: var(--radius-capsule); background: #fff; color: #3c4043; text-decoration: none; box-shadow: 0 8px 28px rgba(var(--ov), .28); transition: transform .3s; }
+  .gpill .g { width: 26px; height: 26px; flex: none; }
+  .gp-t, .gp-r { display: flex; }
+  .gp-t { flex-direction: column; gap: 1px; line-height: 1.2; }
+  .gp-l { font-size: 12.5px; }
+  .gp-r { align-items: center; gap: 7px; font-size: 17px; color: #a84a08; }
+  .gp-s { width: 88px; height: 17px; }
+  .gpill:hover { transform: translateY(-2px); }
+  .gpill:focus-visible { outline: 3px solid #4285F4; outline-offset: 3px; }
+  @media (max-width: 620px) {
+    .gpill { margin-bottom: 16px; padding: 7px 15px 7px 11px; gap: 10px; }
+    .gpill .g { width: 22px; height: 22px; }
+    .gp-l { font-size: 11.5px; } .gp-r { font-size: 15px; } .gp-s { width: 76px; height: 15px; }
+  }
+  @media (max-width: 620px) and (max-height: 700px) { .gpill { margin-bottom: 12px; } }
+
+  /* ---------- Small phones (2-12): stats never push the panel wider; the cards leave room for "Ask now" ---------- */
+  .story .grid > *, .story .stat { min-width: 0; }
+  .story .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  @media (max-width: 380px) { .story .stat .t { font-size: 12px; } .story .stat .t .src { display: none; } }
+  @media (max-width: 380px) and (max-height: 600px) { .story .photo { display: none; } }
+  @media (max-width: 620px) and (max-height: 700px) { .card { height: calc((100svh - 270px) / 2); } }
+
+  /* ---------- Logo tile (2-12, concept): the fish on a rounded square. polished navy stone, picked by Pat ---------- */
+  .brand-tile { position: relative; display: grid; place-items: center; flex: none; width: 42px; height: 42px; border-radius: 12px; corner-shape: squircle; isolation: isolate; }
+  .brand-tile .brand-mark { width: 33px; height: 33px; margin: 0; }
+  .brand-tile::after { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: inherit; corner-shape: inherit; pointer-events: none;
+    background: linear-gradient(180deg, rgba(255,255,255,.22) 0%, rgba(255,255,255,.06) 42%, rgba(255,255,255,0) 50%); } /* polished top half */
+  .brand-tile .brand-mark { position: relative; z-index: 2; }
+  /* A · polished navy stone */
+  .brand-tile { background: linear-gradient(180deg, var(--p-blue-700) 0%, var(--p-navy-800) 38%, var(--p-navy-900) 70%, var(--p-navy-950) 100%);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.42), inset 0 -3px 5px rgba(0,0,0,.5), 0 0 0 1px rgba(255,255,255,.12), 0 6px 14px -4px rgba(var(--ov),.6), 0 1px 2px rgba(var(--ov),.5); }
+  .brand-mark { color: #fff; filter: drop-shadow(0 1.5px 1px rgba(0,0,0,.45)); }
+  /* On the dark bar the navy stone got lost: there the tile is polished white (pearl) with the coral fish; the navy stone stays on the light bar */
+  .hdr:not(.on-light) .brand-tile { background: linear-gradient(180deg, #ffffff 0%, #f3f5f8 45%, #dde3ea 100%);
+    box-shadow: inset 0 1px 0 #fff, inset 0 -3px 5px rgba(var(--ov),.18), 0 0 0 1px rgba(255,255,255,.5), 0 6px 14px -4px rgba(0,0,0,.55), 0 1px 2px rgba(0,0,0,.35); }
+  .hdr:not(.on-light) .brand-tile::after { background: linear-gradient(180deg, rgba(255,255,255,.6) 0%, rgba(255,255,255,0) 50%); }
+  .hdr:not(.on-light) .brand-mark { color: var(--color-heading); filter: none; }
+  .brand-tile { transition: background .4s, box-shadow .4s; }
+  @media (max-width: 620px) { .brand-tile { width: 38px; height: 38px; border-radius: 11px; } .brand-tile .brand-mark { width: 30px; height: 30px; } }
+
+  /* ---------- Hero scenes: cross-fade between clips (2-12) ---------- */
+  .hero-media .scene { position: absolute; inset: 0; opacity: 0; transition: opacity 1s ease; }
+  .hero-media .scene.on { opacity: 1; }
+  .hero-media video.scene { object-position: var(--pos, 62% 50%); }
+  @media (max-width: 620px) { .hero-media video.scene { object-position: var(--pos-m, 74% 50%); } }
+  @media (min-width: 621px) { .hero-media video.scene { object-position: var(--pos-d, 100% 50%); } }
+  @media (prefers-reduced-motion: reduce) { .gpill { transition: none; } }
+
+</style>
+</head>
+<body class="no-js">
+<script>document.body.classList.remove("no-js");
+  // Weak devices get solid surfaces instead of blur (keeps scrolling at 60 fps).
+  if ((navigator.deviceMemory && navigator.deviceMemory <= 4) || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4)) document.documentElement.classList.add("lowfx");</script>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- Monogram mark (concept; the real logo replaces it) -->
+    <symbol id="i-mark" viewBox="0 0 32 32"><text x="16" y="21.5" text-anchor="middle" font-family="Archivo, Arial, sans-serif" font-weight="900" font-size="15" letter-spacing=".5" fill="currentColor">BF</text></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4.5 18.5V6.5a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H8l-3.5 2Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7 7 17" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 6v12M6 12h12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3 5 13.5h6L10 21l8-10.5h-6L13 3Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.5 21.5 20h-19L12 3.5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 10v4.5M12 17.2v.3" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><rect x="4.5" y="5" width="15" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M4.5 9.5h15M9 3v4M15 3v4" stroke="currentColor" stroke-width="1.6"/></symbol>
+  </defs>
+</svg>
+
+<header class="hdr" id="hdr">
+  <div class="bar glass dark">
+    <a class="brand" href="#panel-hero" aria-label="Bayside Foot Clinic, home"><span class="brand-tile" aria-hidden="true"><svg class="brand-mark" width="38" height="38"><use href="#i-mark"/></svg></span><span class="brand-txt"><b>BAYSIDE</b><small>Foot Clinic · Cleveland</small></span></a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="#finder">Treatments</a>
+      <a href="#system">How it works</a>
+      <a href="#story">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button class="ask btn glass bright" type="button" data-chat>Ask us now</button>
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="top">
+  <!-- 1 · HERO (variant A): full-bleed 5 s forward loop. Variant B (3D) lives in index-3d.html and is no longer developed. -->
+  <section class="panel hero" id="panel-hero" data-panel="Home" aria-labelledby="h1">
+    <div class="hero-media" aria-hidden="true">
+      <img src="media/hero.jpg" alt="" width="1920" height="1080" fetchpriority="high" decoding="async">
+    </div>
+    <div class="wrap">
+      <h1 class="h-hero" id="h1">Happy feet,<br>close to home.</h1>
+      <p class="lead">Podiatry for the whole family in the Cleveland CBD. Anthony Mitchell has cared for Redlands feet for over 25 years.</p>
+      <div class="hero-acts">
+        <button class="btn glass bright cta-main" type="button" data-chat><svg width="18" height="18"><use href="#i-chat"/></svg>Chat now <svg class="arr" width="18" height="18"><use href="#i-arrow"/></svg></button>
+      </div>
+      <p class="after">Book in seconds, day or night, even when the clinic is closed.</p>
+      <p class="concept-note">Design concept by Arthic AI · not the official website · everything here can be changed to suit you</p>
+    </div>
+  </section>
+
+  <!-- 2 · What's going on? Tap a card: the answer springs out of it, with "Chat about this" -->
+  <section class="panel finder" id="finder" data-panel="What&#x27;s bothering you?" aria-labelledby="fd-h">
+    <div class="wrap">
+      <div class="head rv">
+        <h2 class="h2" id="fd-h">What&#x27;s bothering you?</h2>
+        <p>Tap one. We&#x27;ll tell you how we help.</p>
+      </div>
+      <div class="deck rv" style="--d:.06s" id="deck">
+        <button class="card shine" type="button" data-k="heel" aria-haspopup="dialog"><img class="tile" src="media/card-heel.jpg" alt="" width="600" height="750" decoding="async"><span class="hint glass" aria-hidden="true"><svg width="16" height="16"><use href="#i-plus"/></svg></span><span class="label">Heel or arch pain</span></button>
+        <button class="card shine" type="button" data-k="nails" aria-haspopup="dialog"><img class="tile" src="media/card-nails.jpg" alt="" width="600" height="750" decoding="async"><span class="hint glass" aria-hidden="true"><svg width="16" height="16"><use href="#i-plus"/></svg></span><span class="label">Ingrown or thick nails</span></button>
+        <button class="card shine" type="button" data-k="diabetes" aria-haspopup="dialog"><img class="tile" src="media/card-diabetes.jpg" alt="" width="600" height="750" decoding="async"><span class="hint glass" aria-hidden="true"><svg width="16" height="16"><use href="#i-plus"/></svg></span><span class="label">Diabetic foot check</span></button>
+        <button class="card shine" type="button" data-k="orthotics" aria-haspopup="dialog"><img class="tile" src="media/card-orthotics.jpg" alt="" width="600" height="750" decoding="async"><span class="hint glass" aria-hidden="true"><svg width="16" height="16"><use href="#i-plus"/></svg></span><span class="label">Orthotics &amp; gait scan</span></button>
+        <div class="detail" id="detail" role="dialog" aria-modal="false" aria-labelledby="dt-h" hidden>
+          <button class="close glass" type="button" id="detailClose" aria-label="Back to the problems"><svg width="16" height="16"><use href="#i-x"/></svg></button>
+          <h3 id="dt-h"></h3>
+          <p id="dt-p"></p>
+          <div class="acts"><button class="btn glass bright" type="button" id="dt-chat"><svg width="18" height="18"><use href="#i-chat"/></svg>Chat about this <svg class="arr" width="18" height="18"><use href="#i-arrow"/></svg></button></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 · The system: the iPhone starts when it comes into view; tap the banner to open the chat -->
+  <section class="panel sys" id="system" data-panel="How it works" aria-labelledby="sys-h">
+    <div class="wrap grid">
+      <div class="rv">
+        <h2 class="h2" id="sys-h"><span class="nb">Book any time.</span> <span class="thin nb">Even on Sunday.</span></h2>
+        <ul class="chips">
+          <li class="glass dark"><svg width="18" height="18"><use href="#i-bolt"/></svg>Replies in seconds, any time</li>
+          <li class="glass dark"><svg width="18" height="18"><use href="#i-book"/></svg>Books inside clinic hours</li>
+          <li class="glass dark"><svg width="18" height="18"><use href="#i-chat"/></svg>Answers rebate questions</li>
+        </ul>
+        <div class="acts"><button class="btn glass bright" type="button" data-chat><svg width="18" height="18"><use href="#i-chat"/></svg>Try it live</button><a class="btn glass dark owner-link" href="system/" target="_blank" rel="noopener"><svg width="18" height="18"><use href="#i-book"/></svg>See the owner's system ↗</a></div>
+      </div>
+      <div class="rv" style="--d:.08s">
+        <div class="iphone" aria-label="iPhone showing a WhatsApp conversation with the assistant">
+          <div class="ios" id="ios">
+            <div class="ios-island" aria-hidden="true"></div>
+            <div class="ios-status" aria-hidden="true">
+              <span>9:42</span>
+              <span class="ic">
+                <svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1" fill="currentColor"/><rect x="5" y="5.5" width="3" height="6.5" rx="1" fill="currentColor"/><rect x="10" y="3" width="3" height="9" rx="1" fill="currentColor"/><rect x="15" y="0" width="3" height="12" rx="1" fill="currentColor"/></svg>
+                <svg viewBox="0 0 16 12"><path d="M8 11.5 5.6 9a3.4 3.4 0 0 1 4.8 0L8 11.5Zm-4.2-4.3L2.3 5.7a8 8 0 0 1 11.4 0l-1.5 1.5a5.9 5.9 0 0 0-8.4 0ZM.8 4.2-.6 2.8a11.3 11.3 0 0 1 17.2 0l-1.4 1.4a9.3 9.3 0 0 0-14.4 0Z" fill="currentColor"/></svg>
+                <svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="17" height="8" rx="2" fill="currentColor"/><path d="M25 4v4c.8-.3 1.3-1.1 1.3-2S25.8 4.3 25 4Z" fill="currentColor" opacity=".45"/></svg>
+              </span>
+            </div>
+            <div class="ios-lock" aria-hidden="true"><span class="d">Saturday</span><span class="t">9:42</span></div>
+            <button class="ios-banner glass" id="iosBanner" type="button" aria-label="Open the WhatsApp reply from Bayside Foot Clinic">
+              <span class="app sender"><svg class="mk"><use href="#i-mark"/></svg><span class="badge"><svg viewBox="0 0 24 24"><path d="M12 3.2a8.6 8.6 0 0 0-7.4 13l-1.1 4.1 4.2-1.1A8.6 8.6 0 1 0 12 3.2Z" fill="#fff"/></svg></span></span>
+              <span class="txt"><b>Bayside Foot Clinic</b><span>Sorry to hear. Have you been to us before? I can book you in with Anthony.</span></span>
+              <time>now</time>
+            </button>
+            <div class="ios-app" id="iosApp">
+              <div class="ios-nav">
+                <span class="back"><svg viewBox="0 0 10 17"><path d="M8.5 1.5 1.5 8.5l7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                <span class="av" aria-hidden="true"><svg width="70%" height="70%"><use href="#i-mark"/></svg></span>
+                <span><b>Bayside Foot Clinic</b><small id="iosPresence">online</small></span>
+                <span class="acts"><svg viewBox="0 0 24 24"><rect x="2.5" y="6" width="13" height="12" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m15.5 10.5 6-3.5v10l-6-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><svg viewBox="0 0 24 24"><path d="M6.6 3.5h2.6l1.4 4-2 1.3a11 11 0 0 0 6.6 6.6l1.3-2 4 1.4v2.6a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.5 5.7a2 2 0 0 1 2.1-2.2Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span>
+              </div>
+              <div class="ios-thread" id="iosThread" aria-live="polite"></div>
+              <div class="ios-compose" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                <span class="field"></span>
+                <svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="3.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="13.5" r="3.6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+              </div>
+            </div>
+            <div class="ios-home" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 · Story: photo, three numbers that count in, reviews -->
+  <section class="panel story" id="story" data-panel="Our clinic" aria-labelledby="st-h">
+    <div class="wrap grid">
+      <figure class="photo ios-photo rv"><img src="media/story.jpg" alt="Bright, modern podiatry treatment room with a patient chair and a window to a leafy street" width="1920" height="1200" loading="lazy" decoding="async"></figure>
+      <div class="copy rv" style="--d:.08s">
+        <h2 class="h2" id="st-h">Redlands feet, <span class="thin">25+ years.</span></h2>
+        <p class="lead">A street-level clinic in the Cleveland CBD with easy wheelchair access, and home visits for eligible patients.</p>
+        <div class="stats">
+          <div class="stat"><div class="n">25+</div><div class="t">Years in the Redlands</div></div>
+          <div class="stat"><div class="n">3D</div><div class="t">Laser scanning and gait analysis</div></div>
+          <div class="stat"><div class="n"><span data-count="12">12</span></div><div class="t">Treatments under one roof</div></div>
+        </div>
+      </div>
+      <!-- Reviews quoted word for word from baysidefootclinic.com.au -->
+      <div class="reviews rv" style="--d:.12s" aria-roledescription="carousel" aria-label="What customers say on baysidefootclinic.com.au">
+        <div class="rev-track" id="revTrack" tabindex="0">
+          <figure class="rev glass light"><blockquote>I find the whole team excellent and very knowledgeable. I would recommend them to anyone.</blockquote><figcaption>Adele, QLD</figcaption></figure>
+        </div>
+        <div class="rev-ctl">
+          <span class="rev-src">Reviews from baysidefootclinic.com.au</span>
+          <span class="rev-count" id="revCount" aria-live="polite">1 / 1</span>
+          <button class="rev-btn glass light" type="button" id="revPrev" aria-label="Previous review"><svg width="16" height="16" style="transform:scaleX(-1)"><use href="#i-arrow"/></svg></button>
+          <button class="rev-btn glass light" type="button" id="revNext" aria-label="Next review"><svg width="16" height="16"><use href="#i-arrow"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 · Close: one action; the phone number only as text -->
+  <section class="panel final" id="contact" data-panel="Contact" aria-labelledby="fi-h">
+    <div class="wrap rv fin-grid">
+      <div class="fin-copy">
+      <h2 class="h2" id="fi-h">Book your <span class="thin">next visit.</span></h2>
+      <div class="acts"><button class="btn glass bright cta-main" type="button" data-chat><svg width="18" height="18"><use href="#i-chat"/></svg>Book now <svg class="arr" width="18" height="18"><use href="#i-arrow"/></svg></button></div>
+      <p>Prefer to talk? Call <a href="tel:+61738214524">(07) 3821 4524</a> in clinic hours.</p>
+      <p class="pricing-line">HICAPS on the spot, Medicare EPC with a GP referral, DVA and NDIS (unregistered provider).</p>
+      </div>
+      <figure class="fin-photo ios-photo"><img src="media/final.jpg" alt="Pair of supportive walking shoes and a custom orthotic insole on a timber bench" width="1600" height="1200" loading="lazy" decoding="async"></figure>
+    </div>
+    <footer>
+  <div class="wrap">
+    <p>Shop 9, 39 Middle Street, Cleveland QLD 4163. Mon 8:30–3, Tue–Wed 8:30–4, Thu 9–6, Fri admin only until 12. <a href="tel:+61738214524">(07) 3821 4524</a>.</p>
+    <p class="note"><b>Design concept by Arthic AI, not the official Bayside Foot Clinic website. Everything here can be changed to suit you.</b> <span class="more">Business details and the reviews come from baysidefootclinic.com.au. </span>Photos are illustrative; example chats are made up. Official site: <a href="https://www.baysidefootclinic.com.au/" target="_blank" rel="noopener">baysidefootclinic.com.au</a>. <a href="system/" target="_blank" rel="noopener">See the owner's booking system (demo) ↗</a></p>
+  </div>
+</footer>
+  </section>
+</main>
+
+
+<nav class="dots" id="dots" aria-label="Sections"></nav>
+<div class="chat-bubble" id="chatBubble" role="button" tabindex="0" aria-label="Open the chat" hidden><b>Bayside Foot Clinic · online now</b><span class="long">Hi! Want to book in, or have a question about rebates? I can help right now.</span><span class="short">Book an appointment here 👋</span><button class="x" id="bubbleClose" type="button" aria-label="Hide this message"><svg width="12" height="12"><use href="#i-x"/></svg></button></div>
+<button class="launcher" id="launcher" type="button" data-chat aria-label="Chat with Bayside Foot Clinic"><svg><use href="#i-chat"/></svg><span class="live" aria-hidden="true"></span></button>
+
+<div class="scrim" id="scrim" hidden></div>
+<div class="drawer glass dark" id="drawer" role="dialog" aria-modal="true" aria-label="Chat with Bayside Foot Clinic" hidden>
+  <div class="drawer-bar"><span>Live demo of the assistant</span><button type="button" class="see-diary" id="seeDiary" hidden>Owner's system ↗</button><button type="button" id="closeDrawer" aria-label="Close chat"><svg width="16" height="16"><use href="#i-x"/></svg></button></div>
+  <iframe id="drawerChat" title="Bayside Foot Clinic live chat demo"></iframe>
+</div>
+
+<script>
+  // ---------- Config ----------
+  const API = "https://demo-chat-production-e54d2761.up.railway.app";
+  const DEMO_ID = "bayside-foot-clinic-57d135"; // seed: demos/demo/seed/demos/bayside-foot-clinic-57d135.json
+  const CHAT_URL = `${API}/d/${DEMO_ID}`; // the chat's 📅 button shows the booking diary
+
+  // Problem cards: one sentence each, from the business's own website. The action is the chat, with the problem pre-written (?q=).
+  const ANSWERS = {
+      "heel": {
+          "t": "Heel or arch pain",
+          "text": "We assess how you walk and treat the cause, like plantar fasciitis, so you can get back on your feet.",
+          "q": "I've got heel pain",
+          "img": "media/card-heel.jpg",
+          "urgent": false
+      },
+      "nails": {
+          "t": "Ingrown or thick nails",
+          "text": "Ingrown, thickened and fungal nails, corns and cracked heels. Nail surgery is done here in the clinic.",
+          "q": "I've got an ingrown toenail",
+          "img": "media/card-nails.jpg",
+          "urgent": false
+      },
+      "diabetes": {
+          "t": "Diabetic foot check",
+          "text": "A diabetic foot screening that checks, monitors and records the four main areas of concern.",
+          "q": "I need a diabetic foot check",
+          "img": "media/card-diabetes.jpg",
+          "urgent": false
+      },
+      "orthotics": {
+          "t": "Orthotics & gait scan",
+          "text": "A GaitScan computer analysis, then custom, semi-custom or off-the-shelf orthotics for adults and children.",
+          "q": "I'd like to ask about orthotics",
+          "img": "media/card-orthotics.jpg",
+          "urgent": false
+      }
+  };
+
+  const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const $ = (id) => document.getElementById(id);
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+  const hasIO = "IntersectionObserver" in window;
+
+  // ---------- Header, menu ----------
+  const hdr = $("hdr"), nav = $("nav"), menuBtn = $("menuBtn");
+  const onScroll = () => hdr.classList.toggle("solid", scrollY > 24 || nav.classList.contains("open"));
+  addEventListener("scroll", onScroll, { passive: true }); onScroll();
+  menuBtn.addEventListener("click", () => {
+    const open = menuBtn.getAttribute("aria-expanded") !== "true";
+    menuBtn.setAttribute("aria-expanded", String(open)); nav.classList.toggle("open", open); onScroll();
+  });
+  nav.addEventListener("click", (e) => { if (e.target.closest("a")) { menuBtn.setAttribute("aria-expanded", "false"); nav.classList.remove("open"); onScroll(); } });
+
+  // ---------- Hero scenes: never with reduced motion or Save-Data (scene 1's poster stays); paused off-screen and in hidden tabs ----------
+  const video = $("heroVideo");
+  if (video && !video.dataset.still) {
+    const scenes = [...document.querySelectorAll(".hero-media .scene")];
+    const fmt = video.canPlayType('video/webm; codecs="vp9"') ? "webm" : "mp4";
+    const HOLD = 6000; // ms each scene stays before the next fades in (the fade itself is 1 s, in CSS)
+    let cur = 0, vis = true, timer = 0, loaded = false;
+    const loadRest = () => { // clips 2+ load only once scene 1 is playing, so the first paint stays light
+      if (loaded) return; loaded = true;
+      scenes.slice(1).forEach((v) => { v.src = `${v.dataset.src}.${fmt}`; v.preload = "auto"; });
+    };
+    const ready = (v) => v.readyState >= 3;
+    const next = () => {
+      clearTimeout(timer);
+      if (!vis || document.hidden || scenes.length < 2) return;
+      const n = (cur + 1) % scenes.length, nv = scenes[n];
+      if (!ready(nv)) { timer = setTimeout(next, 1000); return; } // not loaded yet: keep the current scene and try again
+      nv.currentTime = 0;
+      nv.play().then(() => {
+        nv.classList.add("on"); scenes[cur].classList.remove("on");
+        const old = scenes[cur]; setTimeout(() => { if (!old.classList.contains("on")) old.pause(); }, 1200);
+        cur = n; timer = setTimeout(next, HOLD);
+      }).catch(() => { timer = setTimeout(next, HOLD); });
+    };
+    const sync = () => {
+      clearTimeout(timer);
+      if (vis && !document.hidden) { scenes[cur].play().catch(() => {}); timer = setTimeout(next, HOLD); }
+      else scenes.forEach((v) => v.pause());
+    };
+    video.addEventListener("playing", () => setTimeout(loadRest, 1500), { once: true });
+    if (hasIO) new IntersectionObserver((en) => { vis = en[0].isIntersecting; sync(); }).observe($("panel-hero"));
+    else sync();
+    document.addEventListener("visibilitychange", sync);
+  }
+
+  // ---------- Entrance per panel + count-up numbers ----------
+  function countUp(el) {
+    const target = parseFloat(el.dataset.count), dec = Number(el.dataset.dec || 0), from = parseFloat(el.dataset.from || 0);
+    if (reduceMotion) { el.textContent = target.toFixed(dec); return; }
+    const t0 = performance.now();
+    const tick = (t) => { const p = Math.min(1, (t - t0) / 1200), e = 1 - Math.pow(1 - p, 3); el.textContent = (from + (target - from) * e).toFixed(dec); if (p < 1) requestAnimationFrame(tick); };
+    requestAnimationFrame(tick);
+  }
+  const io = hasIO ? new IntersectionObserver((entries) => {
+    for (const en of entries) {
+      if (!en.isIntersecting) continue;
+      en.target.classList.add("in");
+      en.target.querySelectorAll("[data-count]").forEach(countUp);
+      io.unobserve(en.target);
+    }
+  }, { threshold: 0.2 }) : null;
+  document.querySelectorAll(".rv").forEach((el) => { if (io && !reduceMotion) io.observe(el); else el.classList.add("in"); });
+
+  // ---------- Card photos: retry once or twice if the server drops a request (keeps a card from showing empty) ----------
+  document.querySelectorAll("img.tile, .fin-photo img").forEach((img) => {
+    let tries = 0;
+    const retry = () => { if (tries++ < 2) setTimeout(() => { img.src = img.src.split("?")[0] + "?r=" + tries; }, 400 * tries); };
+    img.addEventListener("error", retry);
+    if (img.complete && !img.naturalWidth) retry(); // it already failed before this script ran
+  });
+
+  // ---------- Glass shine that follows the mouse or the finger ----------
+  document.querySelectorAll(".btn.glass, .chips li").forEach((el) => el.classList.add("shine"));
+  const shineAt = (el, e) => { const r = el.getBoundingClientRect(); el.style.setProperty("--mx", `${e.clientX - r.left}px`); el.style.setProperty("--my", `${e.clientY - r.top}px`); };
+  document.addEventListener("pointermove", (e) => { const el = e.target.closest(".shine"); if (el) shineAt(el, e); }, { passive: true });
+  document.addEventListener("pointerdown", (e) => { const el = e.target.closest(".shine"); if (el) { shineAt(el, e); el.classList.add("touching"); } }, { passive: true });
+  const unTouch = () => document.querySelectorAll(".shine.touching").forEach((el) => el.classList.remove("touching"));
+  addEventListener("pointerup", unTouch); addEventListener("pointercancel", unTouch);
+
+  // ---------- Problem cards: the answer springs out of the tapped card ----------
+  const deck = $("deck"), detail = $("detail");
+  let lastCard = null, currentQ = null;
+  function openDetail(card) {
+    const a = ANSWERS[card.dataset.k];
+    const dr = deck.getBoundingClientRect(), cr = card.getBoundingClientRect();
+    detail.style.setProperty("--ox", `${cr.left - dr.left + cr.width / 2}px`);
+    detail.style.setProperty("--oy", `${cr.top - dr.top + cr.height / 2}px`);
+    detail.style.setProperty("--tile", `url(${a.img})`);
+    $("dt-h").textContent = a.t; $("dt-p").textContent = a.text;
+    $("dt-chat").classList.toggle("urgent", Boolean(a.urgent));
+    currentQ = a.q; lastCard = card;
+    detail.hidden = false;
+    requestAnimationFrame(() => requestAnimationFrame(() => detail.classList.add("open")));
+    $("detailClose").focus({ preventScroll: true });
+  }
+  function closeDetail() {
+    detail.classList.remove("open");
+    setTimeout(() => { if (!detail.classList.contains("open")) detail.hidden = true; }, reduceMotion ? 0 : 400);
+    lastCard?.focus({ preventScroll: true });
+  }
+  deck.querySelectorAll(".card").forEach((c) => c.addEventListener("click", () => openDetail(c)));
+  $("detailClose").addEventListener("click", closeDetail);
+  detail.addEventListener("keydown", (e) => { if (e.key === "Escape") closeDetail(); });
+  $("dt-chat").addEventListener("click", () => openChat(currentQ));
+
+  // ---------- iPhone: starts when in view; tap the banner to open the chat ----------
+  const ios = $("ios"), banner = $("iosBanner"), thread = $("iosThread"), presence = $("iosPresence");
+  const TICKS = '<svg viewBox="0 0 16 10"><path d="M1 5.5 3.8 8.3 9.5 1.8M6.3 8.3 12 1.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const SEED = [{"who": "out", "t": "9:41 am", "text": "Hi, my heel's been sore every morning for weeks. Can I get in next week?"}, {"who": "in", "t": "9:42 am", "text": "Sorry to hear. Have you been to us before? I can book you in with Anthony."}];
+  const LIVE = [{"who": "out", "t": "9:42 am", "text": "No, first time"}, {"who": "in", "t": "9:42 am", "text": "Welcome! Thursday has *4:30pm* or *5:15pm*. Does after work suit?"}, {"who": "out", "t": "9:43 am", "text": "4:30 please. Kate, 0491 570 158"}, {"who": "in", "t": "9:43 am", "text": "Booked: *Thursday 4:30pm* with Anthony. If you have a GP referral, bring it for the Medicare rebate."}];
+  const escapeHtml = (s) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const fmt = (s) => escapeHtml(s).replace(/\*([^*]+)\*/g, "<strong>$1</strong>");
+  function bubble(m) {
+    const el = document.createElement("div");
+    el.className = `bub ${m.who}`;
+    el.innerHTML = `${fmt(m.text)}<span class="meta">${m.t}${m.who === "out" ? TICKS : ""}</span>`;
+    thread.appendChild(el);
+    while (thread.scrollHeight > thread.clientHeight + 2 && thread.children.length > 2) thread.children[1].remove();
+  }
+  function resetThread() {
+    thread.replaceChildren();
+    const day = document.createElement("div"); day.className = "ios-day"; day.textContent = "Today";
+    thread.appendChild(day); SEED.forEach(bubble);
+  }
+  let runId = 0, tapped = null, phoneOnScreen = false;
+  const waitTapOr = (ms) => new Promise((r) => { const t = setTimeout(r, ms); tapped = () => { clearTimeout(t); r(); }; });
+  async function playPhone() {
+    const id = ++runId, alive = () => id === runId;
+    resetThread();
+    if (reduceMotion) { ios.classList.add("app-open"); LIVE.forEach(bubble); return; }
+    ios.classList.remove("app-open"); banner.classList.remove("show", "press");
+    await sleep(700); if (!alive()) return;
+    banner.classList.add("show");                       // drops from the island
+    await waitTapOr(2600); tapped = null; if (!alive()) return;
+    banner.classList.add("press"); await sleep(160); if (!alive()) return;
+    banner.classList.remove("press", "show");
+    ios.classList.add("app-open");                      // the app springs open from the banner
+    await sleep(900);
+    for (const m of LIVE) {
+      if (!alive()) return;
+      if (m.who === "in") {
+        presence.textContent = "typing…";
+        const ty = document.createElement("div"); ty.className = "ios-typing"; ty.innerHTML = "<i></i><i></i><i></i>";
+        thread.appendChild(ty); await sleep(1300); ty.remove(); presence.textContent = "online";
+        if (!alive()) return;
+      } else { await sleep(1000); if (!alive()) return; }
+      bubble(m); await sleep(600);
+    }
+    await sleep(4200); if (!alive()) return;
+    ios.classList.remove("app-open"); await sleep(1300);
+    if (alive() && phoneOnScreen) playPhone();
+  }
+  banner.addEventListener("click", () => { if (tapped) tapped(); });
+  resetThread();
+  if (hasIO) new IntersectionObserver((en) => {
+    const was = phoneOnScreen; phoneOnScreen = en[0].isIntersecting;
+    if (phoneOnScreen && !was) playPhone();
+    if (!phoneOnScreen) runId++;
+  }, { threshold: 0.4 }).observe(ios);
+  else playPhone();
+
+  // ---------- Chat drawer (opens with an optional pre-written message) ----------
+  const drawer = $("drawer"), scrim = $("scrim"), drawerChat = $("drawerChat");
+  let lastFocus = null, chatQ = null;
+  function openChat(q) {
+    lastFocus = document.activeElement;
+    q = typeof q === "string" ? q : null;
+    if (!drawerChat.src || (q && q !== chatQ)) { drawerChat.src = q ? `${CHAT_URL}?q=${encodeURIComponent(q)}` : CHAT_URL; chatQ = q; }
+    scrim.hidden = false; drawer.hidden = false;
+    requestAnimationFrame(() => { scrim.classList.add("open"); drawer.classList.add("open"); });
+    document.body.style.overflow = "hidden";
+    document.documentElement.classList.add("chat-open");
+    $("closeDrawer").focus();
+  }
+  function closeChat() {
+    scrim.classList.remove("open"); drawer.classList.remove("open");
+    document.body.style.overflow = "";
+    document.documentElement.classList.remove("chat-open");
+    setTimeout(() => { scrim.hidden = true; drawer.hidden = true; }, reduceMotion ? 0 : 320);
+    lastFocus?.focus?.({ preventScroll: true });
+  }
+  document.querySelectorAll("[data-chat]").forEach((b) => b.addEventListener("click", () => openChat()));
+  $("closeDrawer").addEventListener("click", closeChat);
+
+  // ---------- Greeting bubble over the chat button: once per visit, after a few seconds ----------
+  (function bubble() {
+    const b = $("chatBubble");
+    let seen = false;
+    try { seen = sessionStorage.getItem("bayside-foot-clinic-bubble") === "1"; } catch {}
+    const hide = () => { b.hidden = true; try { sessionStorage.setItem("bayside-foot-clinic-bubble", "1"); } catch {} };
+    if (!seen) setTimeout(() => {
+      if (!drawer.hidden || scrollY > innerHeight * 0.5) return;
+      b.hidden = false;
+      setTimeout(() => { b.hidden = true; }, 12000); // goes away on its own; the button stays
+    }, 2500);
+    addEventListener("scroll", () => { if (!b.hidden && scrollY > innerHeight * 0.5) b.hidden = true; }, { passive: true });
+    b.addEventListener("click", (e) => { if (e.target.closest("#bubbleClose")) return; hide(); openChat(); });
+    b.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); hide(); openChat(); } });
+    $("bubbleClose").addEventListener("click", (e) => { e.stopPropagation(); hide(); });
+    document.querySelectorAll("[data-chat]").forEach((x) => x.addEventListener("click", hide));
+  })();
+
+  // ---------- After a booking in the chat: offer the owner's system (its own page, new tab) ----------
+  const seeDiary = $("seeDiary");
+  addEventListener("message", (e) => {
+    if (e.origin !== API || e.source !== drawerChat.contentWindow) return; // only our chat iframe
+    if (!e.data || e.data.type !== "arthic:booked" || e.data.demo !== DEMO_ID) return;
+    seeDiary.hidden = false;
+  });
+  seeDiary.addEventListener("click", () => window.open("system/", "_blank", "noopener"));
+  scrim.addEventListener("click", closeChat);
+  addEventListener("keydown", (e) => {
+    if (drawer.hidden) return;
+    if (e.key === "Escape") closeChat();
+    if (e.key === "Tab") { e.preventDefault(); const stops = [seeDiary.hidden ? null : seeDiary, $("closeDrawer"), drawerChat].filter(Boolean); const i = stops.indexOf(document.activeElement); stops[(i + (e.shiftKey ? stops.length - 1 : 1)) % stops.length].focus(); }
+  });
+
+
+  // ---------- Reviews: auto-advance every 5 s with an iOS-like spring; pauses on hover, focus or touch; manual with reduced motion ----------
+  (function reviews() {
+    const track = $("revTrack"); if (!track) return;
+    const count = $("revCount"), cards = [...track.children], N = cards.length;
+    let idx = 0, timer = 0, paused = false, onScreen = false, anim = 0, springing = false;
+    const springTo = (left) => {
+      cancelAnimationFrame(anim);
+      if (reduceMotion) { track.scrollLeft = left; return; }
+      const from = track.scrollLeft, d = left - from, t0 = performance.now();
+      const z = 0.8, w = (2 * Math.PI) / 0.35, wd = w * Math.sqrt(1 - z * z);
+      track.style.scrollSnapType = "none"; springing = true; // let the spring run, then snap again
+      const step = (now) => {
+        const t = (now - t0) / 1000, x = 1 - Math.exp(-z * w * t) * (Math.cos(wd * t) + ((z * w) / wd) * Math.sin(wd * t));
+        track.scrollLeft = from + d * x;
+        if (t < 0.7) anim = requestAnimationFrame(step); else { track.scrollLeft = left; track.style.scrollSnapType = ""; springing = false; }
+      };
+      anim = requestAnimationFrame(step);
+    };
+    const go = (i) => { idx = (i + N) % N; springTo(cards[idx].offsetLeft - cards[0].offsetLeft); count.textContent = `${idx + 1} / ${N}`; };
+    const sync = () => { const l = track.scrollLeft; let best = 0, bd = 1e9; cards.forEach((c, i) => { const dd = Math.abs(c.offsetLeft - cards[0].offsetLeft - l); if (dd < bd) { bd = dd; best = i; } }); idx = best; count.textContent = `${idx + 1} / ${N}`; };
+    track.addEventListener("scroll", () => { if (!springing) sync(); }, { passive: true });
+    $("revPrev").addEventListener("click", () => { pause(8000); go(idx - 1); });
+    $("revNext").addEventListener("click", () => { pause(8000); go(idx + 1); });
+    let resume = 0;
+    function pause(ms) { paused = true; clearTimeout(resume); if (ms) resume = setTimeout(() => { paused = false; }, ms); }
+    const box = track.parentElement;
+    box.addEventListener("pointerenter", () => pause());
+    box.addEventListener("pointerleave", () => pause(1500));
+    box.addEventListener("focusin", () => pause());
+    box.addEventListener("focusout", () => pause(1500));
+    track.addEventListener("pointerdown", () => pause(8000), { passive: true });
+    track.addEventListener("touchstart", () => pause(8000), { passive: true });
+    if (reduceMotion) return; // manual only
+    if (hasIO) new IntersectionObserver((en) => { onScreen = en[0].isIntersecting; }, { threshold: 0.5 }).observe(track);
+    timer = setInterval(() => { if (onScreen && !paused && !document.hidden && drawer.hidden) go(idx + 1); }, 5000);
+  })();
+
+  // ---------- Wheel / trackpad: one gesture (inertia included) moves exactly one panel ----------
+  (function wheel() {
+    const panels = [...document.querySelectorAll(".panel")];
+    let locked = false, quiet = 0, lastMove = 0;
+    const current = () => { let best = 0, bd = 1e9; panels.forEach((p, i) => { const d = Math.abs(p.getBoundingClientRect().top); if (d < bd) { bd = d; best = i; } }); return best; };
+    addEventListener("wheel", (e) => {
+      if (!drawer.hidden || e.ctrlKey || Math.abs(e.deltaY) < Math.abs(e.deltaX)) return; // chat open, pinch-zoom or sideways
+      e.preventDefault();
+      clearTimeout(quiet); quiet = setTimeout(() => { locked = false; }, 240); // the gesture ends after 240 ms of silence
+      const now = performance.now();
+      if (locked || Math.abs(e.deltaY) < 3 || now - lastMove < 650) return;
+      locked = true; lastMove = now;
+      const i = Math.max(0, Math.min(panels.length - 1, current() + Math.sign(e.deltaY)));
+      panels[i].scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
+    }, { passive: false });
+  })();
+
+  // ---------- Keyboard: PageDown/PageUp, arrows and space move exactly one panel ----------
+  (function keys() {
+    const panels = [...document.querySelectorAll(".panel")];
+    const current = () => { let best = 0, bd = 1e9; panels.forEach((p, i) => { const d = Math.abs(p.getBoundingClientRect().top); if (d < bd) { bd = d; best = i; } }); return best; };
+    addEventListener("keydown", (e) => {
+      if (!drawer.hidden || e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
+      const t = e.target; if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+      if (e.key === " " && t && t.closest && t.closest("button, a")) return; // space activates buttons
+      const dir = { PageDown: 1, ArrowDown: 1, " ": e.shiftKey ? -1 : 1, PageUp: -1, ArrowUp: -1, Home: -99, End: 99 }[e.key];
+      if (!dir) return;
+      e.preventDefault();
+      const i = Math.max(0, Math.min(panels.length - 1, current() + dir));
+      panels[i].scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
+    });
+  })();
+
+  // ---------- Panels: progress dots; "Ask now" from panel 2 (not over the iPhone or the close) ----------
+  (function panels() {
+    const order = [...document.querySelectorAll(".panel")];
+    const dots = $("dots"), launcher = $("launcher");
+    order.forEach((sec) => {
+      const b = document.createElement("button");
+      b.type = "button"; b.setAttribute("aria-label", sec.dataset.panel);
+      b.addEventListener("click", () => sec.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" }));
+      dots.appendChild(b);
+    });
+    if (!hasIO) return;
+    const light = new Set(["finder", "story"]);
+    const pio = new IntersectionObserver((entries) => {
+      for (const en of entries) {
+        if (!en.isIntersecting) continue;
+        const i = order.indexOf(en.target), id = en.target.id;
+        [...dots.children].forEach((d, j) => d.setAttribute("aria-current", String(i === j)));
+        dots.classList.toggle("on-light", light.has(id)); hdr.classList.toggle("on-light", light.has(id));
+        if (id !== "finder" && !detail.hidden) closeDetail();
+      }
+    }, { threshold: 0.55 });
+    order.forEach((sec) => pio.observe(sec));
+  })();
+</script>
+</body>
+</html>

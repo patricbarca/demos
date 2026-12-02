@@ -1,0 +1,29 @@
+# Plantilla de demos (landing + chat + sistema del dueño)
+
+Sale de la landing de Salmon Plumbing. Cada demo nueva toma unos 15 minutos y cuesta unos US$0,20–0,30: el perfil del chat más 7 imágenes Flux dev.
+
+## Pasos para una empresa nueva
+1. **Investigar** su web: datos, horario, servicios, reseñas textuales y colores. Se guarda en `leads/<tanda>/investigacion/<slug>.json` (fuera de la carpeta publicada, porque tiene notas de venta). Nunca se inventa nada; si no hay reseñas, la sección no aparece.
+2. **Perfil del chat:** con el servidor local (`demos\demo`, `npm start`), `POST /api/demos` con `{url, name, notes}`.
+   - Luego se ajustan en `data/demos/<id>.json`:
+     - `greeting`;
+     - `bookingNotes`, para que reserve en el chat;
+     - `durationMinutes`;
+     - `quickReplies.starters`;
+     - y `emergencyDispatch: true` si es un oficio con emergencias.
+   - Se copia a `seed/demos/`.
+3. **`<slug>/site.json`:** copia `example-site.json` y cambia todos los textos. Cada dato viene de su web.
+4. **Imágenes** en `<slug>/media/`: `hero.jpg` (1920×1088), `card-<k>.jpg` (768×960, una por tarjeta), `story.jpg` (1536×960) y `final.jpg` (1280×960). Sin texto, logos ni caras. Después, comprimirlas con `ffmpeg -q:v 6`.
+5. `python _template/build.py <slug>` genera `index.html`, `system/index.html` y `favicon.svg`.
+6. **Probar en local:** chat, reserva, emergencia si aplica y móvil.
+7. **Publicar** solo con el sí de Pat:
+   - Primero el servidor (`demos\demo`): commit y push de la semilla.
+   - Después la landing (`demos\landings`): commit y push.
+
+## Archivos
+- `make_template.py`: rehace `template.html` desde la landing de Salmon (se corre solo si cambia Salmon).
+- `template.html`, `system.html`: las plantillas con `{{campos}}`.
+- `build.py`: llena las plantillas con un `site.json`.
+- `../shared/`: los CSS comunes (tokens y componentes). Los colores de cada marca van en la página.
+
+Cada página dice "Design concept by Arthic AI · not the official website · everything here can be changed to suit you".

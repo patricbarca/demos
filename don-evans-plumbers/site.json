@@ -1,0 +1,73 @@
+{
+  "_sources": "All facts from donevansplumbers.com.au (research.json, read 02-12-2026). No testimonials or Google rating are published there, so the page shows none.",
+  "name": "Don Evans Plumbers",
+  "short_name": "DON EVANS",
+  "tagline_small": "Plumbers · Ipswich",
+  "monogram": "DE",
+  "region": "Ipswich",
+  "official_url": "https://donevansplumbers.com.au/",
+  "official_domain": "donevansplumbers.com.au",
+  "demo_id": "don-evans-plumbers-932640",
+  "colors": { "dark": "#14213D", "line": "#3b5ba5", "accent": "#E63946" },
+  "hero_pos": "70% 50%",
+  "hero_pos_m": "72% 50%",
+  "rating": null,
+  "hero": {
+    "h1_html": "Ipswich plumbers<br>since 1977.",
+    "lead": "Homes and businesses across Ipswich and the Lockyer Valley. Plumbing, gas and drains, and 24/7 for emergencies.",
+    "after": "Answers in seconds, day or night. It books the job for you."
+  },
+  "finder": {
+    "title": "What's going on?",
+    "sub": "Tap one. We'll tell you what happens next.",
+    "cards": [
+      { "k": "burst", "label": "Burst pipe", "urgent": true, "text": "Turn the water off at the mains if it's safe, then tell us where you are. Emergencies go first, 24/7.", "q": "I've got a burst pipe" },
+      { "k": "hot", "label": "No hot water", "text": "We repair and replace electric, gas, solar, heat pump and continuous flow systems.", "q": "I've got no hot water" },
+      { "k": "drain", "label": "Blocked drain", "text": "We find the cause with a CCTV drain camera, then clear it: sinks, toilets, stormwater and sewer.", "q": "I've got a blocked drain" },
+      { "k": "gas", "label": "Gas fitting", "text": "Certified installation and repair of gas lines and gas appliances. Smell gas? Tell us now.", "q": "I need a gas fitter" }
+    ]
+  },
+  "system": {
+    "h2_html": "<span class=\"nb\">Answers now.</span> <span class=\"thin nb\">Not later.</span>",
+    "chips": [
+      { "icon": "fast", "text": "Replies in seconds, 24/7" },
+      { "icon": "urgent", "text": "Emergency? Tell us here, 24/7" },
+      { "icon": "book", "text": "Books a time that suits you" }
+    ],
+    "banner": "Sorry to hear. Any leak or gas smell? If so, tell me and I'll send the on-call plumber now.",
+    "seed": [
+      { "who": "out", "t": "9:41 pm", "text": "Hot water's gone cold. Electric unit, Yamanto" },
+      { "who": "in", "t": "9:42 pm", "text": "Sorry to hear. Any leak or gas smell? If so, tell me and I'll send the on-call plumber now, 24/7." }
+    ],
+    "live": [
+      { "who": "out", "t": "9:42 pm", "text": "No leak, just cold" },
+      { "who": "in", "t": "9:42 pm", "text": "Then I can book a plumber tomorrow: *7:30am* or *10:00am*?" },
+      { "who": "out", "t": "9:43 pm", "text": "7:30. Mark, 0491 570 157" },
+      { "who": "in", "t": "9:43 pm", "text": "Booked for *Monday 7:30am*. The team will text to confirm." }
+    ]
+  },
+  "story": {
+    "panel": "Since 1977",
+    "alt": "Plumbing work van parked outside a timber Queenslander house in Ipswich",
+    "h2_html": "Local <span class=\"thin\">since 1977.</span>",
+    "lead": "Started in 1977 as DG & BE Evans Plumbing and Drainage. Today a team of 10 looks after homes and businesses across Ipswich.",
+    "stats": [
+      { "n": "24/7", "t": "Emergency response" },
+      { "n": "10", "t": "People on the team" },
+      { "n": "108", "unit": "yrs", "t": "Combined experience" }
+    ]
+  },
+  "reviews": [],
+  "final": {
+    "h2_html": "Tell us <span class=\"thin\">what's going on.</span>",
+    "cta": "Ask us now",
+    "line_html": "Prefer to talk? Office <a href=\"tel:+61732940105\">(07) 3294 0105</a> · emergencies <a href=\"tel:+61732880959\">(07) 3288 0959</a>, 24/7.",
+    "small": "Trusted with the plumbing at Redbank Plaza, Riverlink Shopping Centre and Blue Care sites across Ipswich.",
+    "alt": "Copper pipes and a pressure gauge on a workshop wall"
+  },
+  "footer_html": "26 Fischer Rd, Flinders View QLD 4305. Ipswich, Booval, Yamanto, Silkstone and the Lockyer Valley. <a href=\"tel:+61732940105\">(07) 3294 0105</a>.",
+  "bubble": {
+    "long": "Hi! Burst pipe, no hot water or a blocked drain? Tell me what's going on and I'll book you in.",
+    "short": "Need a plumber? Ask me here 👋"
+  }
+}

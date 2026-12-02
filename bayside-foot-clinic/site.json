@@ -1,0 +1,149 @@
+{
+  "_sources": "All facts from baysidefootclinic.com.au (research.json, read 02-12-2026). The site has one testimonial and shows no Google rating.",
+  "name": "Bayside Foot Clinic",
+  "short_name": "BAYSIDE",
+  "tagline_small": "Foot Clinic · Cleveland",
+  "monogram": "BF",
+  "region": "Cleveland, Redlands",
+  "official_url": "https://www.baysidefootclinic.com.au/",
+  "official_domain": "baysidefootclinic.com.au",
+  "demo_id": "bayside-foot-clinic-57d135",
+  "colors": {
+    "dark": "#0E2F50",
+    "line": "#1F55B8",
+    "accent": "#F76C37"
+  },
+  "nav_services": "Treatments",
+  "hero_pos": "68% 50%",
+  "hero_pos_m": "70% 50%",
+  "rating": null,
+  "hero": {
+    "h1_html": "Happy feet,<br>close to home.",
+    "lead": "Podiatry for the whole family in the Cleveland CBD. Anthony Mitchell has cared for Redlands feet for over 25 years.",
+    "after": "Book in seconds, day or night, even when the clinic is closed."
+  },
+  "finder": {
+    "title": "What's bothering you?",
+    "sub": "Tap one. We'll tell you how we help.",
+    "cards": [
+      {
+        "k": "heel",
+        "label": "Heel or arch pain",
+        "text": "We assess how you walk and treat the cause, like plantar fasciitis, so you can get back on your feet.",
+        "q": "I've got heel pain"
+      },
+      {
+        "k": "nails",
+        "label": "Ingrown or thick nails",
+        "text": "Ingrown, thickened and fungal nails, corns and cracked heels. Nail surgery is done here in the clinic.",
+        "q": "I've got an ingrown toenail"
+      },
+      {
+        "k": "diabetes",
+        "label": "Diabetic foot check",
+        "text": "A diabetic foot screening that checks, monitors and records the four main areas of concern.",
+        "q": "I need a diabetic foot check"
+      },
+      {
+        "k": "orthotics",
+        "label": "Orthotics & gait scan",
+        "text": "A GaitScan computer analysis, then custom, semi-custom or off-the-shelf orthotics for adults and children.",
+        "q": "I'd like to ask about orthotics"
+      }
+    ]
+  },
+  "system": {
+    "h2_html": "<span class=\"nb\">Book any time.</span> <span class=\"thin nb\">Even on Sunday.</span>",
+    "chips": [
+      {
+        "icon": "fast",
+        "text": "Replies in seconds, any time"
+      },
+      {
+        "icon": "book",
+        "text": "Books inside clinic hours"
+      },
+      {
+        "icon": "chat",
+        "text": "Answers rebate questions"
+      }
+    ],
+    "lock_day": "Saturday",
+    "lock_time": "9:42",
+    "banner": "Sorry to hear. Have you been to us before? I can book you in with Anthony.",
+    "seed": [
+      {
+        "who": "out",
+        "t": "9:41 am",
+        "text": "Hi, my heel's been sore every morning for weeks. Can I get in next week?"
+      },
+      {
+        "who": "in",
+        "t": "9:42 am",
+        "text": "Sorry to hear. Have you been to us before? I can book you in with Anthony."
+      }
+    ],
+    "live": [
+      {
+        "who": "out",
+        "t": "9:42 am",
+        "text": "No, first time"
+      },
+      {
+        "who": "in",
+        "t": "9:42 am",
+        "text": "Welcome! Thursday has *4:30pm* or *5:15pm*. Does after work suit?"
+      },
+      {
+        "who": "out",
+        "t": "9:43 am",
+        "text": "4:30 please. Kate, 0491 570 158"
+      },
+      {
+        "who": "in",
+        "t": "9:43 am",
+        "text": "Booked: *Thursday 4:30pm* with Anthony. If you have a GP referral, bring it for the Medicare rebate."
+      }
+    ]
+  },
+  "story": {
+    "panel": "Our clinic",
+    "alt": "Bright, modern podiatry treatment room with a patient chair and a window to a leafy street",
+    "h2_html": "Redlands feet, <span class=\"thin\">25+ years.</span>",
+    "lead": "A street-level clinic in the Cleveland CBD with easy wheelchair access, and home visits for eligible patients.",
+    "stats": [
+      {
+        "n": "25+",
+        "t": "Years in the Redlands"
+      },
+      {
+        "n": "3D",
+        "t": "Laser scanning and gait analysis"
+      },
+      {
+        "n": "12",
+        "t": "Treatments under one roof"
+      }
+    ]
+  },
+  "reviews_source": "baysidefootclinic.com.au",
+  "reviews": [
+    {
+      "q": "I find the whole team excellent and very knowledgeable. I would recommend them to anyone.",
+      "by": "Adele, QLD"
+    }
+  ],
+  "final": {
+    "h2_html": "Book your <span class=\"thin\">next visit.</span>",
+    "cta": "Book now",
+    "line_html": "Prefer to talk? Call <a href=\"tel:+61738214524\">(07) 3821 4524</a> in clinic hours.",
+    "small": "HICAPS on the spot, Medicare EPC with a GP referral, DVA and NDIS (unregistered provider).",
+    "alt": "Pair of supportive walking shoes and a custom orthotic insole on a timber bench"
+  },
+  "footer_html": "Shop 9, 39 Middle Street, Cleveland QLD 4163. Mon 8:30–3, Tue–Wed 8:30–4, Thu 9–6, Fri admin only until 12. <a href=\"tel:+61738214524\">(07) 3821 4524</a>.",
+  "system_page_line": "What the clinic sees: every booking from the website chat lands here.",
+  "bubble": {
+    "long": "Hi! Want to book in, or have a question about rebates? I can help right now.",
+    "short": "Book an appointment here 👋"
+  }
+}
