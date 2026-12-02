@@ -373,6 +373,18 @@
   @media (max-width: 380px) and (max-height: 600px) { .story .photo { display: none; } }
   @media (max-width: 620px) and (max-height: 700px) { .card { height: calc((100svh - 270px) / 2); } }
 
+  /* ---------- Logo tile (2-12, concept): the fish on a rounded square. polished navy stone, picked by Pat ---------- */
+  .brand-tile { position: relative; display: grid; place-items: center; flex: none; width: 42px; height: 42px; border-radius: 12px; corner-shape: squircle; isolation: isolate; }
+  .brand-tile .brand-mark { width: 33px; height: 33px; margin: 0 0 0 -1px; }
+  .brand-tile::after { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: inherit; corner-shape: inherit; pointer-events: none;
+    background: linear-gradient(180deg, rgba(255,255,255,.22) 0%, rgba(255,255,255,.06) 42%, rgba(255,255,255,0) 50%); } /* polished top half */
+  .brand-tile .brand-mark { position: relative; z-index: 2; }
+  /* A · polished navy stone */
+  .brand-tile { background: linear-gradient(180deg, #1d4a80 0%, #0a2a50 38%, #001c3b 70%, #00122a 100%);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.42), inset 0 -3px 5px rgba(0,0,0,.5), 0 0 0 1px rgba(255,255,255,.12), 0 6px 14px -4px rgba(0,8,22,.6), 0 1px 2px rgba(0,8,22,.5); }
+  .brand-mark { color: #f06e55; filter: drop-shadow(0 -0.5px 0 rgba(255,214,200,.55)) drop-shadow(0 1.5px 1px rgba(0,0,0,.55)); }
+  @media (max-width: 620px) { .brand-tile { width: 38px; height: 38px; border-radius: 11px; } .brand-tile .brand-mark { width: 30px; height: 30px; } }
+
   /* ---------- Hero scenes: cross-fade between clips (2-12) ---------- */
   .hero-media .scene { position: absolute; inset: 0; opacity: 0; transition: opacity 1s ease; }
   .hero-media .scene.on { opacity: 1; }
@@ -405,7 +417,7 @@
 
 <header class="hdr" id="hdr">
   <div class="bar glass dark">
-    <a class="brand" href="#panel-hero" aria-label="Salmon Plumbing &amp; Hot Water, home"><svg class="brand-mark" width="38" height="38" aria-hidden="true"><use href="#i-salmon"/></svg><span class="brand-txt"><b>SALMON</b><small>Plumbing &amp; Hot Water</small></span></a>
+    <a class="brand" href="#panel-hero" aria-label="Salmon Plumbing &amp; Hot Water, home"><span class="brand-tile" aria-hidden="true"><svg class="brand-mark" width="38" height="38"><use href="#i-salmon"/></svg></span><span class="brand-txt"><b>SALMON</b><small>Plumbing &amp; Hot Water</small></span></a>
     <nav class="nav" id="nav" aria-label="Main">
       <a href="#finder">Services</a>
       <a href="#system">How it works</a>
