@@ -14,6 +14,8 @@ Sale de la landing de Salmon Plumbing. Cada demo nueva toma unos 15 minutos y cu
    - Se copia a `seed/demos/`.
 3. **`<slug>/site.json`:** copia `example-site.json` y cambia todos los textos. Cada dato viene de su web.
 4. **Imágenes** en `<slug>/media/`: `hero.jpg` (1920×1088), `card-<k>.jpg` (768×960, una por tarjeta), `story.jpg` (1536×960) y `final.jpg` (1280×960). Sin texto, logos ni caras. Después, comprimirlas con `ffmpeg -q:v 6`.
+   - **Evita pies, piernas y cuerpos enteros.** Flux dev los deforma: salieron pies con 7 dedos y una persona con 3 piernas en Bayside y Beenleigh, el 02-12-2026. Prefiere objetos, instrumentos, salas y, como mucho, manos con guantes.
+   - **Antes de publicar, mira cada imagen a tamaño completo.** Revisa que no haya dedos, piernas ni manos de más y que no aparezcan marcas inventadas. Las marcas se borran con un `boxblur` de ffmpeg.
 5. `python _template/build.py <slug>` genera `index.html`, `system/index.html` y `favicon.svg`.
 6. **Probar en local:** chat, reserva, emergencia si aplica y móvil.
 7. **Publicar** solo con el sí de Pat:
