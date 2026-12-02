@@ -92,6 +92,13 @@
   .chips li.urgent svg { color: var(--color-urgent); }
   .sys .acts { margin-top: 30px; }
   .sys .iphone { --pw: min(300px, calc((100svh - 190px) * 9 / 19.5)); }
+  /* ---------- Your diary: the owner's view of the bookings ---------- */
+  .diary .head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 14px 32px; margin-bottom: 22px; }
+  .diary .head p { margin: 10px 0 0; color: var(--color-text-muted); font-size: 17px; max-width: 52ch; }
+  .diary .frame { height: calc(100svh - var(--pad-top) - 230px); min-height: 300px; border-radius: var(--radius-continuous-photo); corner-shape: squircle; overflow: hidden; box-shadow: var(--photo-lift); background: #f4f6fb; }
+  .diary .head .btn { --glass-tint: var(--color-heading); background: var(--color-heading); color: #fff; }
+  .diary .frame iframe { width: 100%; height: 100%; border: 0; display: block; }
+  .drawer-bar .see-diary { width: auto; height: 32px; padding: 0 12px; border-radius: 16px; margin-left: auto; font: inherit; font-size: 13px; font-weight: 600; background: #fff; color: var(--color-heading); }
   .ios-nav .av { color: var(--color-urgent); }
   .ios-banner .app.sender { position: relative; overflow: visible; border-radius: 50%; background: #001c3b; color: var(--color-urgent); }
   .ios-banner .app.sender .mk { width: 8cqw; height: 8cqw; }
@@ -545,6 +552,20 @@
     </div>
   </section>
 
+  <!-- 3b · Where the booking lands: the owner's diary (same demo server, example week + real chat bookings) -->
+  <section class="panel diary" id="diary" data-panel="Your diary" aria-labelledby="dy-h">
+    <div class="wrap">
+      <div class="head rv">
+        <div>
+          <h2 class="h2" id="dy-h">Every booking lands <span class="thin">in your diary.</span></h2>
+          <p>Book a time in the chat, then come back here: it shows up marked <b>New</b>. The other bookings are examples.</p>
+        </div>
+        <button class="btn glass dark" type="button" data-chat><svg width="18" height="18"><use href="#i-book"/></svg>Book a test job</button>
+      </div>
+      <div class="frame rv" style="--d:.06s"><iframe id="diaryFrame" title="Salmon Plumbing booking diary (demo)"></iframe></div>
+    </div>
+  </section>
+
   <!-- 4 · Local since 1991: van photo, three numbers that count in, one real review -->
   <section class="panel story" id="story" data-panel="Since 1991" aria-labelledby="st-h">
     <div class="wrap grid">
@@ -604,14 +625,14 @@
 
 <div class="scrim" id="scrim" hidden></div>
 <div class="drawer glass dark" id="drawer" role="dialog" aria-modal="true" aria-label="Chat with Salmon Plumbing" hidden>
-  <div class="drawer-bar"><span>Live demo of the assistant</span><button type="button" id="closeDrawer" aria-label="Close chat"><svg width="16" height="16"><use href="#i-x"/></svg></button></div>
+  <div class="drawer-bar"><span>Live demo of the assistant</span><button type="button" class="see-diary" id="seeDiary" hidden>See it in your diary →</button><button type="button" id="closeDrawer" aria-label="Close chat"><svg width="16" height="16"><use href="#i-x"/></svg></button></div>
   <iframe id="drawerChat" title="Salmon Plumbing live chat demo"></iframe>
 </div>
 
 <script>
   // ---------- Config ----------
   const API = "https://demo-chat-production-e54d2761.up.railway.app";
-  const DEMO_ID = "salmon-plumbing-947642"; // seed: demos/demo/seed/demos/salmon-plumbing-947642.json (not deployed yet)
+  const DEMO_ID = "salmon-plumbing-947642"; // seed: demos/demo/seed/demos/salmon-plumbing-947642.json
   const CHAT_URL = `${API}/d/${DEMO_ID}`; // the chat's 📅 button shows the booking diary
 
   // Problem cards: one sentence each, from salmonplumbing.com.au. The action is the chat, with the problem pre-written (?q=).
@@ -818,11 +839,28 @@
   }
   document.querySelectorAll("[data-chat]").forEach((b) => b.addEventListener("click", () => openChat()));
   $("closeDrawer").addEventListener("click", closeChat);
+
+  // ---------- Your diary: loads near the panel; reloads and offers a shortcut after a chat booking ----------
+  const diaryFrame = $("diaryFrame"), seeDiary = $("seeDiary");
+  const DIARY_URL = `${API}/preview/${DEMO_ID}?accent=1c458b`;
+  const loadDiary = () => { diaryFrame.src = `${DIARY_URL}&t=${Date.now()}`; };
+  if (hasIO) new IntersectionObserver((en, obs) => { if (en[0].isIntersecting) { loadDiary(); obs.disconnect(); } }, { rootMargin: "100% 0px" }).observe($("diary"));
+  else loadDiary();
+  addEventListener("message", (e) => {
+    if (e.origin !== API || e.source !== drawerChat.contentWindow) return; // only our chat iframe
+    if (!e.data || e.data.type !== "arthic:booked" || e.data.demo !== DEMO_ID) return;
+    loadDiary();
+    seeDiary.hidden = false;
+  });
+  seeDiary.addEventListener("click", () => {
+    closeChat();
+    $("diary").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
+  });
   scrim.addEventListener("click", closeChat);
   addEventListener("keydown", (e) => {
     if (drawer.hidden) return;
     if (e.key === "Escape") closeChat();
-    if (e.key === "Tab") { e.preventDefault(); (document.activeElement === drawerChat ? $("closeDrawer") : drawerChat).focus(); }
+    if (e.key === "Tab") { e.preventDefault(); const stops = [seeDiary.hidden ? null : seeDiary, $("closeDrawer"), drawerChat].filter(Boolean); const i = stops.indexOf(document.activeElement); stops[(i + (e.shiftKey ? stops.length - 1 : 1)) % stops.length].focus(); }
   });
 
 
@@ -906,7 +944,7 @@
       dots.appendChild(b);
     });
     if (!hasIO) return;
-    const light = new Set(["finder", "story"]);
+    const light = new Set(["finder", "diary", "story"]);
     const pio = new IntersectionObserver((entries) => {
       for (const en of entries) {
         if (!en.isIntersecting) continue;
