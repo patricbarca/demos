@@ -173,8 +173,21 @@
   .dots button[aria-current="true"] { background: #fff; transform: scale(1.5); }
   .dots.on-light button { background: rgba(0,28,59,.3); box-shadow: 0 0 0 1px rgba(255,255,255,.4); }
   .dots.on-light button[aria-current="true"] { background: var(--color-heading); }
-  .launcher { position: fixed; z-index: 40; right: 28px; bottom: 24px; display: flex; align-items: center; gap: 10px; padding: 12px 20px 12px 14px; cursor: pointer; border-radius: var(--radius-capsule); --glass-tint: rgba(4, 24, 52, .72); font-size: 15px; font-weight: 600; transform: translateY(170%); transition: transform var(--dur-spring) var(--ease-spring); }
-  .launcher.show { transform: none; }
+  /* Chat button: always visible bottom right, with a short greeting bubble */
+  .launcher { position: fixed; z-index: 60; right: 24px; bottom: 24px; width: 62px; height: 62px; border: 0; border-radius: 50%; display: grid; place-items: center; cursor: pointer; background: var(--color-heading); color: #fff; box-shadow: 0 10px 28px rgba(0, 28, 59, .38), 0 0 0 3px rgba(255,255,255,.9); transition: transform var(--dur-spring) var(--ease-spring), opacity .2s; }
+  .launcher:hover { transform: scale(1.06); }
+  .launcher:active { transform: scale(.94); }
+  .launcher:focus-visible { outline: 3px solid var(--color-urgent); outline-offset: 3px; }
+  .launcher svg { width: 28px; height: 28px; }
+  .launcher .live { position: absolute; top: 3px; right: 3px; width: 14px; height: 14px; border-radius: 50%; background: #25d366; box-shadow: 0 0 0 2.5px var(--color-heading); }
+  html.chat-open .launcher, html.chat-open .chat-bubble { opacity: 0; pointer-events: none; }
+  .chat-bubble { position: fixed; z-index: 60; right: 24px; bottom: 98px; width: min(290px, calc(100vw - 48px)); padding: 14px 40px 14px 16px; border-radius: 18px 18px 4px 18px; background: #fff; color: var(--color-heading); box-shadow: 0 12px 32px rgba(0, 28, 59, .22); font-size: 15px; line-height: 1.4; cursor: pointer; text-align: left; border: 0; font-family: inherit; transform-origin: 100% 100%; animation: bubble-in .45s var(--ease-spring) both; }
+  .chat-bubble b { display: block; margin-bottom: 2px; font-size: 13px; color: var(--color-text-muted); font-weight: 600; }
+  .chat-bubble .x { position: absolute; top: 8px; right: 8px; width: 26px; height: 26px; border: 0; border-radius: 50%; background: rgba(0,28,59,.07); color: var(--color-heading); cursor: pointer; display: grid; place-items: center; }
+  .chat-bubble[hidden] { display: none; }
+  .chat-bubble .short { display: none; }
+  .rev-ctl { padding-right: 84px; } /* room for the round chat button */
+  @keyframes bubble-in { from { opacity: 0; transform: translateY(10px) scale(.9); } }
   .scrim { position: fixed; inset: 0; z-index: 70; background: rgba(0,18,42,.5); opacity: 0; transition: opacity var(--motion-base); }
   .scrim.open { opacity: 1; }
   .drawer { position: fixed; z-index: 71; right: 24px; bottom: 24px; width: min(var(--chat-width), calc(100vw - 32px)); height: min(680px, calc(100dvh - 48px)); display: flex; flex-direction: column; padding: 8px; border-radius: var(--radius-glass-lg); --glass-tint: rgba(4, 24, 52, .58); transform: translateY(24px) scale(.97); transform-origin: 100% 100%; opacity: 0; transition: transform var(--dur-spring) var(--ease-spring), opacity .2s; }
@@ -275,8 +288,11 @@
     footer .note .more { display: none; }
     .dots { right: 6px; gap: 10px; }
     .dots button { width: 6px; height: 6px; }
-    .launcher { right: 14px; bottom: 16px; padding: 10px 16px 10px 12px; }
-    .launcher.hide-here { transform: translateY(170%); }
+    .launcher { right: 16px; bottom: 16px; width: 56px; height: 56px; }
+    .chat-bubble { right: 82px; bottom: 22px; width: auto; max-width: calc(100vw - 104px); padding: 10px 36px 10px 14px; border-radius: 16px 16px 4px 16px; font-size: 14px; white-space: nowrap; }
+    .chat-bubble b, .chat-bubble .long { display: none; }
+    .chat-bubble .short { display: inline; }
+    .chat-bubble .x { top: 50%; transform: translateY(-50%); width: 22px; height: 22px; }
     .drawer { right: 6px; bottom: 6px; width: calc(100vw - 12px); height: calc(100dvh - 12px); }
   }
   @media (max-width: 620px) and (max-height: 700px) {
@@ -300,9 +316,6 @@
   .lowfx .hdr.on-light .bar { background: var(--glass-solid-light); }
   .nav.open { color: #fff; }
 
-  /* 6 · Floating "Ask now": solid navy; only on phones (on desktop the header already has "Ask us now") */
-  .launcher.glass, .lowfx .launcher.glass { --glass-tint: rgba(0, 28, 59, .94); background: rgba(0, 28, 59, .94); color: #fff; }
-  @media (min-width: 621px) { .launcher { display: none; } }
 
   /* 8 · Hero: smaller headline clear of the valve; the concept note moves under the button, small */
   @media (min-width: 621px) {
@@ -621,7 +634,8 @@
 
 
 <nav class="dots" id="dots" aria-label="Sections"></nav>
-<button class="launcher glass dark" id="launcher" type="button" data-chat aria-label="Chat with Salmon Plumbing"><svg width="20" height="20"><use href="#i-chat"/></svg>Ask now</button>
+<div class="chat-bubble" id="chatBubble" role="button" tabindex="0" aria-label="Open the chat" hidden><b>Salmon Plumbing · online now</b><span class="long">Hi! Burst pipe, no hot water or a blocked drain? Tell me what's going on and I'll book you in.</span><span class="short">Need a plumber? Ask me here 👋</span><button class="x" id="bubbleClose" type="button" aria-label="Hide this message"><svg width="12" height="12"><use href="#i-x"/></svg></button></div>
+<button class="launcher" id="launcher" type="button" data-chat aria-label="Chat with Salmon Plumbing"><svg><use href="#i-chat"/></svg><span class="live" aria-hidden="true"></span></button>
 
 <div class="scrim" id="scrim" hidden></div>
 <div class="drawer glass dark" id="drawer" role="dialog" aria-modal="true" aria-label="Chat with Salmon Plumbing" hidden>
@@ -720,7 +734,7 @@
   });
 
   // ---------- Glass shine that follows the mouse or the finger ----------
-  document.querySelectorAll(".btn.glass, .launcher, .chips li").forEach((el) => el.classList.add("shine"));
+  document.querySelectorAll(".btn.glass, .chips li").forEach((el) => el.classList.add("shine"));
   const shineAt = (el, e) => { const r = el.getBoundingClientRect(); el.style.setProperty("--mx", `${e.clientX - r.left}px`); el.style.setProperty("--my", `${e.clientY - r.top}px`); };
   document.addEventListener("pointermove", (e) => { const el = e.target.closest(".shine"); if (el) shineAt(el, e); }, { passive: true });
   document.addEventListener("pointerdown", (e) => { const el = e.target.closest(".shine"); if (el) { shineAt(el, e); el.classList.add("touching"); } }, { passive: true });
@@ -840,6 +854,24 @@
   document.querySelectorAll("[data-chat]").forEach((b) => b.addEventListener("click", () => openChat()));
   $("closeDrawer").addEventListener("click", closeChat);
 
+  // ---------- Greeting bubble over the chat button: once per visit, after a few seconds ----------
+  (function bubble() {
+    const b = $("chatBubble");
+    let seen = false;
+    try { seen = sessionStorage.getItem("salmon-bubble") === "1"; } catch {}
+    const hide = () => { b.hidden = true; try { sessionStorage.setItem("salmon-bubble", "1"); } catch {} };
+    if (!seen) setTimeout(() => {
+      if (!drawer.hidden || scrollY > innerHeight * 0.5) return;
+      b.hidden = false;
+      setTimeout(() => { b.hidden = true; }, 12000); // goes away on its own; the button stays
+    }, 2500);
+    addEventListener("scroll", () => { if (!b.hidden && scrollY > innerHeight * 0.5) b.hidden = true; }, { passive: true });
+    b.addEventListener("click", (e) => { if (e.target.closest("#bubbleClose")) return; hide(); openChat(); });
+    b.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); hide(); openChat(); } });
+    $("bubbleClose").addEventListener("click", (e) => { e.stopPropagation(); hide(); });
+    document.querySelectorAll("[data-chat]").forEach((x) => x.addEventListener("click", hide));
+  })();
+
   // ---------- Your diary: loads near the panel; reloads and offers a shortcut after a chat booking ----------
   const diaryFrame = $("diaryFrame"), seeDiary = $("seeDiary");
   const DIARY_URL = `${API}/preview/${DEMO_ID}?accent=1c458b`;
@@ -951,7 +983,6 @@
         const i = order.indexOf(en.target), id = en.target.id;
         [...dots.children].forEach((d, j) => d.setAttribute("aria-current", String(i === j)));
         dots.classList.toggle("on-light", light.has(id)); hdr.classList.toggle("on-light", light.has(id));
-        launcher.classList.toggle("show", id === "finder"); // not over the iPhone, the reviews controls or the close
         if (id !== "finder" && !detail.hidden) closeDetail();
       }
     }, { threshold: 0.55 });
