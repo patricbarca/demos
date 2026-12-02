@@ -383,6 +383,12 @@
   .brand-tile { background: linear-gradient(180deg, #1d4a80 0%, #0a2a50 38%, #001c3b 70%, #00122a 100%);
     box-shadow: inset 0 1px 0 rgba(255,255,255,.42), inset 0 -3px 5px rgba(0,0,0,.5), 0 0 0 1px rgba(255,255,255,.12), 0 6px 14px -4px rgba(0,8,22,.6), 0 1px 2px rgba(0,8,22,.5); }
   .brand-mark { color: #f06e55; filter: drop-shadow(0 -0.5px 0 rgba(255,214,200,.55)) drop-shadow(0 1.5px 1px rgba(0,0,0,.55)); }
+  /* On the dark bar the navy stone got lost: there the tile is polished white (pearl) with the coral fish; the navy stone stays on the light bar */
+  .hdr:not(.on-light) .brand-tile { background: linear-gradient(180deg, #ffffff 0%, #f3f5f8 45%, #dde3ea 100%);
+    box-shadow: inset 0 1px 0 #fff, inset 0 -3px 5px rgba(0,28,59,.18), 0 0 0 1px rgba(255,255,255,.5), 0 6px 14px -4px rgba(0,0,0,.55), 0 1px 2px rgba(0,0,0,.35); }
+  .hdr:not(.on-light) .brand-tile::after { background: linear-gradient(180deg, rgba(255,255,255,.6) 0%, rgba(255,255,255,0) 50%); }
+  .hdr:not(.on-light) .brand-mark { color: #e85a40; filter: drop-shadow(0 1px 0 rgba(255,255,255,.9)) drop-shadow(0 -0.5px 0 rgba(120,30,10,.35)); }
+  .brand-tile { transition: background .4s, box-shadow .4s; }
   @media (max-width: 620px) { .brand-tile { width: 38px; height: 38px; border-radius: 11px; } .brand-tile .brand-mark { width: 30px; height: 30px; } }
 
   /* ---------- Hero scenes: cross-fade between clips (2-12) ---------- */
