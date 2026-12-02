@@ -343,9 +343,15 @@
     .hero .h-hero { font-size: clamp(44px, 5.4vw, 72px); }
   }
 
+  /* ---------- Copy and hero fixes (2-12) ---------- */
+  .nb { white-space: nowrap; }
+  /* Desktop: the title stops before the brass handwheel (the video is cropped from the right, so the wheel starts near 50vw - the scene's width) */
+  @media (min-width: 621px) { .hero .h-hero { font-size: clamp(38px, 4.5vw, 76px); } }
+  @media (min-width: 621px) and (max-height: 800px) { .hero .h-hero { font-size: clamp(38px, 4.5vw, 64px); } }
+
   /* ---------- Google rating pill (30-11) ---------- */
-  .gpill { position: fixed; z-index: 39; left: 24px; bottom: 24px; display: flex; align-items: center; gap: 12px; padding: 10px 20px 10px 14px; min-height: 44px; border-radius: var(--radius-capsule); background: #fff; color: #3c4043; text-decoration: none; box-shadow: 0 8px 28px rgba(0, 18, 40, .24), 0 0 0 1px rgba(14, 26, 43, .06); transition: opacity .3s, transform .3s, visibility .3s; }
-  .gpill .g { width: 28px; height: 28px; flex: none; }
+  .gpill { position: relative; display: inline-flex; align-items: center; gap: 12px; margin: 0 0 22px; padding: 9px 20px 9px 13px; min-height: 44px; border-radius: var(--radius-capsule); background: #fff; color: #3c4043; text-decoration: none; box-shadow: 0 8px 28px rgba(0, 18, 40, .28); transition: transform .3s; }
+  .gpill .g { width: 26px; height: 26px; flex: none; }
   .gp-t, .gp-r { display: flex; }
   .gp-t { flex-direction: column; gap: 1px; line-height: 1.2; }
   .gp-l { font-size: 12.5px; }
@@ -353,15 +359,26 @@
   .gp-s { width: 88px; height: 17px; }
   .gpill:hover { transform: translateY(-2px); }
   .gpill:focus-visible { outline: 3px solid #4285F4; outline-offset: 3px; }
-  body:has(.nav.open) .gpill { opacity: 0; visibility: hidden; }
-  .gpill.off { opacity: 0; visibility: hidden; transform: translateY(12px); }
   @media (max-width: 620px) {
-    .gpill { left: 20px; bottom: auto; top: 78px; padding: 8px 16px 8px 12px; }
-    .gpill.off-m { opacity: 0; visibility: hidden; }
-    .gpill .g { width: 24px; height: 24px; }
+    .gpill { margin-bottom: 16px; padding: 7px 15px 7px 11px; gap: 10px; }
+    .gpill .g { width: 22px; height: 22px; }
+    .gp-l { font-size: 11.5px; } .gp-r { font-size: 15px; } .gp-s { width: 76px; height: 15px; }
   }
-  /* Desktop: the hero copy sits above the pill, so it never covers the "Design concept" note */
-  @media (min-width: 621px) { .hero > .wrap { margin-bottom: 36px; } }
+  @media (max-width: 620px) and (max-height: 700px) { .gpill { margin-bottom: 12px; } }
+
+  /* ---------- Small phones (2-12): stats never push the panel wider; the cards leave room for "Ask now" ---------- */
+  .story .grid > *, .story .stat { min-width: 0; }
+  .story .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  @media (max-width: 380px) { .story .stat .t { font-size: 12px; } .story .stat .t .src { display: none; } }
+  @media (max-width: 380px) and (max-height: 600px) { .story .photo { display: none; } }
+  @media (max-width: 620px) and (max-height: 700px) { .card { height: calc((100svh - 270px) / 2); } }
+
+  /* ---------- Hero scenes: cross-fade between clips (2-12) ---------- */
+  .hero-media .scene { position: absolute; inset: 0; opacity: 0; transition: opacity 1s ease; }
+  .hero-media .scene.on { opacity: 1; }
+  .hero-media video.scene { object-position: var(--pos, 62% 50%); }
+  @media (max-width: 620px) { .hero-media video.scene { object-position: var(--pos-m, 74% 50%); } }
+  @media (min-width: 621px) { .hero-media video.scene { object-position: var(--pos-d, 100% 50%); } }
   @media (prefers-reduced-motion: reduce) { .gpill { transition: none; } }
 
 </style>
@@ -404,10 +421,13 @@
   <!-- 1 · HERO (variant A): full-bleed 5 s forward loop. Variant B (3D) lives in index-3d.html and is no longer developed. -->
   <section class="panel hero" id="panel-hero" data-panel="Home" aria-labelledby="h1">
     <div class="hero-media" aria-hidden="true">
-      <video id="heroVideo" autoplay muted loop playsinline preload="metadata" poster="design/media/hero-loop-poster.jpg" width="1920" height="1080">
+      <!-- Scenes cross-fade every ~6 s. Scene 1 loads with the page; the others only after it plays (data-src). -->
+      <video id="heroVideo" class="scene on" autoplay muted loop playsinline preload="metadata" poster="design/media/hero-loop-poster.jpg" width="1920" height="1080">
         <source src="design/media/hero-loop.webm" type="video/webm">
         <source src="design/media/hero-loop.mp4" type="video/mp4">
       </video>
+      <video class="scene" data-src="design/media/hero-hotwater" muted loop playsinline preload="none" width="1920" height="1080" style="--pos-d: 50% 50%; --pos-m: 47% 50%"></video>
+      <!-- Scene 3 slot (not generated yet): <video class="scene" data-src="design/media/hero-van" muted loop playsinline preload="none" width="1920" height="1080"></video> -->
       <script>
         // Runs before autoplay starts: no motion with reduced-motion or Save-Data (the poster stays).
         (function () {
@@ -419,6 +439,11 @@
       </script>
     </div>
     <div class="wrap">
+      <!-- Google rating pill (above the headline), like the badge on salmonplumbing.com.au: 4.6 as published there; opens their live Google reviews -->
+      <a class="gpill" id="gpill" href="https://maps.google.com/?cid=7857633110319986547" target="_blank" rel="noopener" title="Rating as shown on salmonplumbing.com.au" aria-label="Google rating 4.6 out of 5, as shown on salmonplumbing.com.au. Read the reviews on Google (opens in a new tab)">
+        <svg class="g" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+        <span class="gp-t"><span class="gp-l">Google Rating</span><span class="gp-r"><b>4.6</b><svg class="gp-s" viewBox="0 0 124 24" aria-hidden="true"><defs><linearGradient id="gp46" x1="0" x2="124" y1="0" y2="0" gradientUnits="userSpaceOnUse"><stop offset=".92" stop-color="#E7711B"/><stop offset=".92" stop-color="#DADCE0"/></linearGradient></defs><clipPath id="gpc"><path transform="translate(0 0)" d="M12 2.2l3 6.5 7.1.8-5.3 4.8 1.5 7L12 17.7 5.7 21.3l1.5-7L1.9 9.5 9 8.7z"/><path transform="translate(25 0)" d="M12 2.2l3 6.5 7.1.8-5.3 4.8 1.5 7L12 17.7 5.7 21.3l1.5-7L1.9 9.5 9 8.7z"/><path transform="translate(50 0)" d="M12 2.2l3 6.5 7.1.8-5.3 4.8 1.5 7L12 17.7 5.7 21.3l1.5-7L1.9 9.5 9 8.7z"/><path transform="translate(75 0)" d="M12 2.2l3 6.5 7.1.8-5.3 4.8 1.5 7L12 17.7 5.7 21.3l1.5-7L1.9 9.5 9 8.7z"/><path transform="translate(100 0)" d="M12 2.2l3 6.5 7.1.8-5.3 4.8 1.5 7L12 17.7 5.7 21.3l1.5-7L1.9 9.5 9 8.7z"/></clipPath><rect width="124" height="24" fill="url(#gp46)" clip-path="url(#gpc)"/></svg></span></span>
+      </a>
       <h1 class="h-hero" id="h1">Don't get<br>mucked around.</h1>
       <p class="lead">Brisbane plumbers since 1991. On time, tidy and fairly priced.</p>
       <div class="hero-acts">
@@ -455,11 +480,11 @@
   <section class="panel sys" id="system" data-panel="How it works" aria-labelledby="sys-h">
     <div class="wrap grid">
       <div class="rv">
-        <h2 class="h2" id="sys-h">Answers now. <span class="thin">Not later.</span></h2>
+        <h2 class="h2" id="sys-h"><span class="nb">Answers now.</span> <span class="thin nb">Not later.</span></h2>
         <ul class="chips">
           <li class="glass dark"><svg width="18" height="18"><use href="#i-bolt"/></svg>Replies in seconds, 24/7</li>
-          <li class="glass dark urgent"><svg width="18" height="18"><use href="#i-alert"/></svg>Emergencies go to the phone</li>
-          <li class="glass dark"><svg width="18" height="18"><use href="#i-book"/></svg>Books into your diary</li>
+          <li class="glass dark urgent"><svg width="18" height="18"><use href="#i-alert"/></svg>Emergency? Call us any time</li>
+          <li class="glass dark"><svg width="18" height="18"><use href="#i-book"/></svg>Books a time that suits you</li>
         </ul>
         <div class="acts"><button class="btn glass bright" type="button" data-chat><svg width="18" height="18"><use href="#i-chat"/></svg>Try it live</button></div>
       </div>
@@ -512,7 +537,7 @@
         <div class="stats">
           <div class="stat"><div class="n">24/7</div><div class="t">Every day of the year</div></div>
           <div class="stat"><div class="n"><span data-count="7">7</span><span class="u">yrs</span></div><div class="t">Workmanship warranty</div></div>
-          <div class="stat"><div class="n" data-count="4.6" data-dec="1">4.6</div><div class="t">Google rating, as published on their website</div></div>
+          <div class="stat"><div class="n" data-count="4.6" data-dec="1">4.6</div><div class="t">Google rating<span class="src">, shown on salmonplumbing.com.au</span></div></div>
         </div>
       </div>
       <!-- Reviews quoted word for word from salmonplumbing.com.au/testimonials (all under 140 characters, so none is trimmed) -->
@@ -556,11 +581,6 @@
 </main>
 
 
-<!-- Google rating pill, like the badge on salmonplumbing.com.au: 4.6 as published there; opens their live Google reviews -->
-<a class="gpill" id="gpill" href="https://maps.google.com/?cid=7857633110319986547" target="_blank" rel="noopener" title="Rating as shown on salmonplumbing.com.au" aria-label="Google rating 4.6 out of 5, as shown on salmonplumbing.com.au. Read the reviews on Google (opens in a new tab)">
-  <svg class="g" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
-  <span class="gp-t"><span class="gp-l">Google Rating</span><span class="gp-r"><b>4.6</b><svg class="gp-s" viewBox="0 0 124 24" aria-hidden="true"><defs><linearGradient id="gp46" x1="0" x2="124" y1="0" y2="0" gradientUnits="userSpaceOnUse"><stop offset=".92" stop-color="#E7711B"/><stop offset=".92" stop-color="#DADCE0"/></linearGradient></defs><clipPath id="gpc"><path transform="translate(0 0)" d="M12 2.2l3 6.5 7.1.8-5.3 4.8 1.5 7L12 17.7 5.7 21.3l1.5-7L1.9 9.5 9 8.7z"/><path transform="translate(25 0)" d="M12 2.2l3 6.5 7.1.8-5.3 4.8 1.5 7L12 17.7 5.7 21.3l1.5-7L1.9 9.5 9 8.7z"/><path transform="translate(50 0)" d="M12 2.2l3 6.5 7.1.8-5.3 4.8 1.5 7L12 17.7 5.7 21.3l1.5-7L1.9 9.5 9 8.7z"/><path transform="translate(75 0)" d="M12 2.2l3 6.5 7.1.8-5.3 4.8 1.5 7L12 17.7 5.7 21.3l1.5-7L1.9 9.5 9 8.7z"/><path transform="translate(100 0)" d="M12 2.2l3 6.5 7.1.8-5.3 4.8 1.5 7L12 17.7 5.7 21.3l1.5-7L1.9 9.5 9 8.7z"/></clipPath><rect width="124" height="24" fill="url(#gp46)" clip-path="url(#gpc)"/></svg></span></span>
-</a>
 <nav class="dots" id="dots" aria-label="Sections"></nav>
 <button class="launcher glass dark" id="launcher" type="button" data-chat aria-label="Chat with Salmon Plumbing"><svg width="20" height="20"><use href="#i-chat"/></svg>Ask now</button>
 
@@ -599,12 +619,38 @@
   });
   nav.addEventListener("click", (e) => { if (e.target.closest("a")) { menuBtn.setAttribute("aria-expanded", "false"); nav.classList.remove("open"); onScroll(); } });
 
-  // ---------- Hero video: never with reduced motion or Save-Data; paused off-screen and in hidden tabs ----------
+  // ---------- Hero scenes: never with reduced motion or Save-Data (scene 1's poster stays); paused off-screen and in hidden tabs ----------
   const video = $("heroVideo");
   if (video && !video.dataset.still) {
-    let vis = true;
-    const sync = () => (vis && !document.hidden ? video.play().catch(() => {}) : video.pause());
-    if (hasIO) new IntersectionObserver((en) => { vis = en[0].isIntersecting; sync(); }).observe(video);
+    const scenes = [...document.querySelectorAll(".hero-media .scene")];
+    const fmt = video.canPlayType('video/webm; codecs="vp9"') ? "webm" : "mp4";
+    const HOLD = 6000; // ms each scene stays before the next fades in (the fade itself is 1 s, in CSS)
+    let cur = 0, vis = true, timer = 0, loaded = false;
+    const loadRest = () => { // clips 2+ load only once scene 1 is playing, so the first paint stays light
+      if (loaded) return; loaded = true;
+      scenes.slice(1).forEach((v) => { v.src = `${v.dataset.src}.${fmt}`; v.preload = "auto"; });
+    };
+    const ready = (v) => v.readyState >= 3;
+    const next = () => {
+      clearTimeout(timer);
+      if (!vis || document.hidden || scenes.length < 2) return;
+      const n = (cur + 1) % scenes.length, nv = scenes[n];
+      if (!ready(nv)) { timer = setTimeout(next, 1000); return; } // not loaded yet: keep the current scene and try again
+      nv.currentTime = 0;
+      nv.play().then(() => {
+        nv.classList.add("on"); scenes[cur].classList.remove("on");
+        const old = scenes[cur]; setTimeout(() => { if (!old.classList.contains("on")) old.pause(); }, 1200);
+        cur = n; timer = setTimeout(next, HOLD);
+      }).catch(() => { timer = setTimeout(next, HOLD); });
+    };
+    const sync = () => {
+      clearTimeout(timer);
+      if (vis && !document.hidden) { scenes[cur].play().catch(() => {}); timer = setTimeout(next, HOLD); }
+      else scenes.forEach((v) => v.pause());
+    };
+    video.addEventListener("playing", () => setTimeout(loadRest, 1500), { once: true });
+    if (hasIO) new IntersectionObserver((en) => { vis = en[0].isIntersecting; sync(); }).observe($("panel-hero"));
+    else sync();
     document.addEventListener("visibilitychange", sync);
   }
 
@@ -850,8 +896,6 @@
         [...dots.children].forEach((d, j) => d.setAttribute("aria-current", String(i === j)));
         dots.classList.toggle("on-light", light.has(id)); hdr.classList.toggle("on-light", light.has(id));
         launcher.classList.toggle("show", id === "finder"); // not over the iPhone, the reviews controls or the close
-        $("gpill").classList.toggle("off", id === "story" || i === order.length - 1); // story already shows the 4.6; not over the footer
-        $("gpill").classList.toggle("off-m", i > 0); // phone: first screen only
         if (id !== "finder" && !detail.hidden) closeDetail();
       }
     }, { threshold: 0.55 });
