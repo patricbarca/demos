@@ -29,3 +29,15 @@ Sale de la landing de Salmon Plumbing. Cada demo nueva toma unos 15 minutos y cu
 - `../shared/`: los CSS comunes (tokens y componentes). Los colores de cada marca van en la página.
 
 Cada página dice "Design concept by Arthic AI · not the official website · everything here can be changed to suit you".
+
+## Hero: hero-01 de 21st.dev (decisión de Pat, 03-12-2026)
+Desde el 03-12-2026 las demos siguen el estilo de 21st.dev. El hero usa **hero-01** ("Agency Hero Section" de shadcnspace, licencia MIT: https://21st.dev/@shadcnspace/components/hero-01), pasado de React a HTML y CSS.
+
+Cómo queda:
+- **Fondo y titular:** fondo claro con un brillo difuso en los colores de la marca, que sigue al puntero en escritorio. El titular va centrado y su última línea en *Instrument Serif* itálica; si el `h1_html` no trae `<em>`, `build.py` la pone sola.
+- **Botón:** el CTA es una píldora y el círculo de la flecha se desliza al pasar el mouse.
+- **Fila de confianza:** fotos redondas de las tarjetas del negocio, más su nota real de Google si la hay. Si no la hay, va "Online 24/7". **Nunca** pongas "Trusted by 1000+" ni avatares inventados: sería engañoso según la ACL.
+- **Franja al pie:** en vez de logos, muestra los servicios y las promesas del sistema. El título sale de `mq_title` en `site.json` y, si no está, dice "What we can help with".
+- `hero.jpg` ya no aparece en el hero. La seguimos generando por si se usa más adelante.
+
+Ojo: `make_template.py` rehace `template.html` desde Salmon y **borraría** el hero-01. Si lo corres, vuelve a aplicar el parche (copia de seguridad en `template.backup-20261203.html`).

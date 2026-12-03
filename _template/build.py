@@ -153,6 +153,36 @@ def favicon(site, pal):
     )
 
 
+# ---------- Hero-01 pieces (03-12-2026) ----------
+def hero_h1_01(h1):
+    """hero-01 sets the last line in an italic serif. If the site's h1 has no <em>, the part after the last <br> gets it."""
+    if "<em" in h1 or "<br>" not in h1:
+        return h1
+    head, _, tail = h1.rpartition("<br>")
+    return f"{head}<br><em>{tail}</em>"
+
+
+def hero_thumbs(cards):
+    return "".join(f'<li><img src="media/card-{esc(c["k"])}.jpg" alt="" width="42" height="42" decoding="async"></li>' for c in cards[:4])
+
+
+def hero_trust(site):
+    """Real Google rating if published; otherwise the 24/7 promise. Never invented numbers or reviews."""
+    r = site.get("rating")
+    if r:
+        v = float(r["value"])
+        full = int(v + .25)
+        stars = "".join(f'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="{"currentColor" if i < full else "#DADCE0"}" d="{STAR}"/></svg>' for i in range(5))
+        return f'<div class="stars" role="img" aria-label="{v} out of 5 on Google">{stars}</div><span><b>{v}</b> on Google, as shown on {esc(r["source_note"])}</span>'
+    return f'<span><b>Online 24/7</b></span><span>{esc(site["hero"]["after"])}</span>'
+
+
+def mq_items(site):
+    words = [c["label"] for c in site["finder"]["cards"]] + [c["text"] for c in site["system"]["chips"]]
+    one = "".join(f'<span><i></i>{esc(w)}</span>' for w in words)
+    return one + one.replace("<span>", '<span aria-hidden="true">')
+
+
 # Inline values must not break out of the HTML or the <script>.
 def inline_json(v):
     return json.dumps(v, ensure_ascii=False).replace("</", "<\\/")
@@ -177,7 +207,12 @@ def build(slug):
         "hero_pos": site.get("hero_pos", "62% 50%"),
         "hero_pos_m": site.get("hero_pos_m", "70% 50%"),
         "rating_pill": rating_pill(site.get("rating")),
-        "hero_h1": site["hero"]["h1_html"],
+        "hero_h1": hero_h1_01(site["hero"]["h1_html"]),
+        "rating_pill_01": "",
+        "hero_thumbs": hero_thumbs(site["finder"]["cards"]),
+        "hero_trust": hero_trust(site),
+        "mq_title": esc(site.get("mq_title", "What we can help with")),
+        "mq_items": mq_items(site),
         "hero_lead": esc(site["hero"]["lead"]),
         "hero_after": esc(site["hero"]["after"]),
         "finder_title": esc(site["finder"]["title"]),
