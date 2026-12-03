@@ -1,0 +1,30 @@
+{
+  "hero.jpg": {
+    "w": 1920, "h": 1088,
+    "prompt": "Wide calm photograph of an empty modern podiatry treatment room in a bayside Queensland clinic, padded treatment chair in soft navy upholstery, white cabinetry, a small potted plant, large window with soft morning light and a hint of leafy trees outside, clean and tidy, natural light, shallow depth of field, editorial interior photography, muted navy and pale blue tones, no people, no text, no logos, no signage"
+  },
+  "card-heel.jpg": {
+    "w": 768, "h": 960,
+    "prompt": "Close-up photograph of a pair of custom made orthotic insoles resting on a white clinic bench beside a rolled foam exercise roller, soft natural window light, clean clinical setting, navy and pale blue tones, shallow depth of field, product photography, no people, no feet, no text, no logos"
+  },
+  "card-nails.jpg": {
+    "w": 768, "h": 960,
+    "prompt": "Top-down photograph of sterile stainless steel podiatry instruments, nail nippers and fine forceps, neatly laid out on a pale blue sterile drape on a clinic tray, a sealed sterilisation pouch beside them, soft natural light, clean and calm, shallow depth of field, no people, no hands, no feet, no text, no logos"
+  },
+  "card-diabetes.jpg": {
+    "w": 768, "h": 960,
+    "prompt": "Photograph of a handheld vascular Doppler device and a thin monofilament testing tool on a white clinic bench next to a folded navy towel, soft natural window light, clean medical still life, shallow depth of field, calm and reassuring, no people, no feet, no text, no logos, no screens with numbers"
+  },
+  "card-home.jpg": {
+    "w": 768, "h": 960,
+    "prompt": "Photograph of an open navy medical kit bag with neatly packed podiatry instrument pouches on a timber kitchen table in a sunny Queensland home, a cup of tea and a pot plant nearby, warm natural light through a window, homely and calm, shallow depth of field, no people, no feet, no text, no logos"
+  },
+  "story.jpg": {
+    "w": 1536, "h": 960,
+    "prompt": "Bright calm podiatry treatment room with an empty padded patient chair, white walls with a soft navy accent wall, tidy instrument trolley, soft morning light through a window, a small green plant, welcoming community clinic feel, natural light, editorial interior photography, no people, no text, no logos, no posters, no signage"
+  },
+  "final.jpg": {
+    "w": 1280, "h": 960,
+    "prompt": "A few pairs of worn everyday shoes, walking shoes and sneakers, lined up on a timber bench beside a single custom orthotic insole, soft daylight from a window, calm clinic corner with a pale blue wall, shallow depth of field, natural photography, no people, no feet, no legs, no text, no logos, no brand marks on the shoes"
+  }
+}

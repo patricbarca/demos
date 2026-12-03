@@ -1,0 +1,170 @@
+{
+  "_sources": "All facts from gtphysiotherapy.com.au (home, about, services, contact; research in leads/tanda-1/investigacion/gt-physiotherapy.json, read 03-12-2026). Reviews are testimonials from the home page; the site shows no Google rating. Colours from the logo SVG.",
+  "name": "GT Physiotherapy",
+  "short_name": "GT PHYSIO",
+  "tagline_small": "Mobile Physio · Brisbane",
+  "monogram": "GT",
+  "region": "Greater Brisbane",
+  "official_url": "https://gtphysiotherapy.com.au/",
+  "official_domain": "gtphysiotherapy.com.au",
+  "demo_id": "gt-physiotherapy-15ef91",
+  "colors": {
+    "dark": "#0A2F5C",
+    "line": "#005CB9",
+    "accent": "#3BBFAD"
+  },
+  "nav_services": "Services",
+  "hero_pos": "60% 50%",
+  "hero_pos_m": "55% 50%",
+  "rating": null,
+  "hero": {
+    "h1_html": "Physio that<br>comes to you.",
+    "lead": "Greg Taylor has brought physio, hydrotherapy and massage to Brisbane homes since 2003. You always see Greg.",
+    "after": "Book in seconds, day or night, even while Greg is with a patient."
+  },
+  "finder": {
+    "title": "What can Greg help with?",
+    "sub": "Tap one. We'll tell you how it works.",
+    "cards": [
+      {
+        "k": "pain",
+        "label": "Back, neck or joint pain",
+        "text": "Greg finds the cause, then treats it at your place with hands-on therapy, dry needling and a clear exercise plan.",
+        "q": "I've got back pain"
+      },
+      {
+        "k": "surgery",
+        "label": "Before or after surgery",
+        "text": "Rehab before and after your operation, at home. Strength, movement, stairs and the right mobility aid.",
+        "q": "I need rehab after surgery"
+      },
+      {
+        "k": "balance",
+        "label": "Falls or balance",
+        "text": "A personal balance and strength program, plus the right walking aid, so you stay safe and independent at home.",
+        "q": "I'm worried about falls"
+      },
+      {
+        "k": "hydro",
+        "label": "Hydrotherapy",
+        "text": "Warm-water sessions at Colmslie Pool in Morningside. You don't need to be able to swim.",
+        "q": "I'd like to ask about hydrotherapy"
+      }
+    ]
+  },
+  "system": {
+    "h2_html": "<span class=\"nb\">Greg's with a patient.</span> <span class=\"thin nb\">You still get booked.</span>",
+    "chips": [
+      {
+        "icon": "fast",
+        "text": "Replies in seconds, any time"
+      },
+      {
+        "icon": "book",
+        "text": "Books inside Greg's hours"
+      },
+      {
+        "icon": "chat",
+        "text": "Answers referral and funding questions"
+      }
+    ],
+    "lock_day": "Tuesday",
+    "lock_time": "11:20",
+    "banner": "Sorry to hear. Yes, Greg does post-op rehab at home. Is it private, or through DVA or Medicare?",
+    "seed": [
+      {
+        "who": "out",
+        "t": "11:19 am",
+        "text": "Hi, I had knee surgery last week. Can Greg come to Carindale for rehab?"
+      },
+      {
+        "who": "in",
+        "t": "11:20 am",
+        "text": "Sorry to hear. Yes, Greg does post-op rehab at home. Is it private, or through DVA or Medicare?"
+      }
+    ],
+    "live": [
+      {
+        "who": "out",
+        "t": "11:20 am",
+        "text": "Private"
+      },
+      {
+        "who": "in",
+        "t": "11:20 am",
+        "text": "Then no referral is needed. Greg has *Wednesday 7:30am* or *4:00pm*. Which suits?"
+      },
+      {
+        "who": "out",
+        "t": "11:21 am",
+        "text": "4pm please. Paul, 0491 570 158"
+      },
+      {
+        "who": "in",
+        "t": "11:21 am",
+        "text": "Booked: *Wednesday 4:00pm*, post-op rehab at your home in Carindale. See you then, Paul!"
+      }
+    ]
+  },
+  "story": {
+    "panel": "Since 2003",
+    "alt": "Portable physio treatment table set up in a bright Queenslander living room, with resistance bands and a folded towel",
+    "h2_html": "Brisbane homes, <span class=\"thin\">since 2003.</span>",
+    "lead": "Greg graduated from UQ in 1997 and started GT Physiotherapy in 2003. He sees you at home, at work or in your care facility, and works with your family, carers and GP.",
+    "stats": [
+      {
+        "n": "25",
+        "unit": "yrs",
+        "t": "Physio experience"
+      },
+      {
+        "n": "11",
+        "t": "Services, from massage to neuro rehab"
+      },
+      {
+        "n": "7",
+        "t": "Ways to fund it, including DVA and NDIS"
+      }
+    ]
+  },
+  "reviews_source": "gtphysiotherapy.com.au",
+  "reviews": [
+    {
+      "q": "Absolutely brilliant. I have had pain in my shoulder on and off for the last 3 years. After three treatment sessions and a well explained exercise plan, my shoulder already feels better than it has in a long time. Very professional.",
+      "by": "Colleen, Bulimba"
+    },
+    {
+      "q": "Just wanted to say thanks for all your efforts. You achieved what I thought seemed unimaginable! I cannot leave the house, so you coming to me is fantastic. Thank you.",
+      "by": "Antoinette, Lutwyche"
+    },
+    {
+      "q": "Greg diagnosed where, how and why my back was in pain. He worked to make sure I understood my condition and had me practice 3 simple exercises. An excellent experience.",
+      "by": "Don, Mt Gravatt"
+    },
+    {
+      "q": "Had a follow up consultation with Greg after an extended period of inactivity post fall. He is so positive, reassuring and knowledgeable. All the advice he has given me has made such a difference in maintaining my independence. I wouldn’t hesitate in recommending him to anyone who needs help at home.",
+      "by": "Mark, Kangaroo Point"
+    },
+    {
+      "q": "I can’t recommend Greg highly enough. My 6yr old has a neuromuscular condition and has struggled to maintain regular physio all her life, until we met Greg. Immediately, we both felt at ease and now she enjoys her weekly sessions. Greg listened to our needs and adapted his ideas and treatment to our circumstances. Thank you so much.",
+      "by": "Tara, Wynnum"
+    },
+    {
+      "q": "Brilliant precise and accurate diagnosis, and a plan for recovery. Thank you.",
+      "by": "Dianne, Wishart"
+    }
+  ],
+  "final": {
+    "h2_html": "Book your <span class=\"thin\">home visit.</span>",
+    "cta": "Book now",
+    "line_html": "Prefer to talk? Call Greg on <a href=\"tel:+61402038538\">0402 038 538</a>. He's happy to discuss your condition, free of charge.",
+    "small": "Private (no referral needed), DVA, Medicare CDM, NDIS, Home Care Packages, WorkCover and CTP.",
+    "alt": "Warm indoor hydrotherapy pool with floating kickboards in soft morning light"
+  },
+  "footer_html": "Mobile physio across Brisbane, including parts of Logan and the Redlands. Mon–Fri 7am–5pm, Saturday by appointment. <a href=\"tel:+61402038538\">0402 038 538</a> · <a href=\"mailto:greg@gtphysiotherapy.com.au\">greg@gtphysiotherapy.com.au</a>.",
+  "system_page_line": "What Greg sees: every booking from the website chat lands here.",
+  "bubble": {
+    "long": "Hi! Want Greg to visit, or have a question about referrals, DVA or NDIS? I can help right now.",
+    "short": "Book a home visit here 👋"
+  }
+}

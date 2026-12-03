@@ -1,0 +1,78 @@
+{
+  "_sources": "All facts from wynnumpodiatry.com (home, services, conditions, team, FAQ, telehealth, NDIS, HCF, contact), read 03-12-2026. See leads/tanda-1/investigacion/wynnum-podiatry.json. The site has no testimonials and shows no Google rating.",
+  "name": "Wynnum Podiatry Centre",
+  "short_name": "WYNNUM",
+  "tagline_small": "Podiatry Centre",
+  "monogram": "WP",
+  "region": "Wynnum, Brisbane",
+  "official_url": "https://www.wynnumpodiatry.com/",
+  "official_domain": "wynnumpodiatry.com",
+  "demo_id": "wynnum-podiatry-centre-59370c",
+  "colors": { "dark": "#22324f", "line": "#3c537f", "accent": "#90d3e2" },
+  "nav_services": "Services",
+  "hero_pos": "60% 50%",
+  "hero_pos_m": "60% 50%",
+  "rating": null,
+  "hero": {
+    "h1_html": "Put your feet<br>in our hands.",
+    "lead": "All aspects of podiatry since 1992. In our Wynnum clinic, at your home or by telehealth.",
+    "after": "Book in seconds, day or night, even when the clinic is closed."
+  },
+  "finder": {
+    "title": "What's bothering you?",
+    "sub": "Tap one. We'll tell you how we help.",
+    "cards": [
+      { "k": "heel", "label": "Heel pain", "text": "We look at how you move, then treat the cause. Options include orthotics and shockwave therapy for plantar fasciitis.", "q": "I've got heel pain" },
+      { "k": "nails", "label": "Ingrown toenail", "text": "We treat ingrown, thick and fungal nails. If care at home hasn't worked, we can do minor nail surgery here.", "q": "I've got an ingrown toenail" },
+      { "k": "diabetes", "label": "Diabetic foot care", "text": "We test circulation and feeling in your feet, check your footwear and help you prevent problems.", "q": "I need a diabetic foot check" },
+      { "k": "home", "label": "Home visits", "text": "Can't get to the clinic? We come to you, from Toowoomba to the Gold Coast. NDIS home visits too.", "q": "Do you do home visits?" }
+    ]
+  },
+  "system": {
+    "h2_html": "<span class=\"nb\">Book any time.</span> <span class=\"thin nb\">Even on Sunday.</span>",
+    "chips": [
+      { "icon": "fast", "text": "Replies in seconds, any time" },
+      { "icon": "book", "text": "Books clinic and home visits" },
+      { "icon": "chat", "text": "Answers HICAPS and NDIS questions" }
+    ],
+    "lock_day": "Sunday",
+    "lock_time": "8:14",
+    "banner": "Hi! Yes, we do home visits. What suburb is your mum in?",
+    "seed": [
+      { "who": "out", "t": "8:14 pm", "text": "Hi, do you do home visits? My mum can't drive anymore" },
+      { "who": "in", "t": "8:14 pm", "text": "Hi! Yes, we do home visits. What suburb is your mum in?" }
+    ],
+    "live": [
+      { "who": "out", "t": "8:15 pm", "text": "Manly West. Is Tuesday possible?" },
+      { "who": "in", "t": "8:15 pm", "text": "I'll have the team confirm Manly West. For Tuesday I can hold *10:00am* or *2:30pm*. Which suits?" },
+      { "who": "out", "t": "8:16 pm", "text": "10am please, it's for Margaret" },
+      { "who": "in", "t": "8:16 pm", "text": "Done. Home visit for Margaret, *Tuesday 10:00am*. The clinic will call to confirm the address." }
+    ]
+  },
+  "story": {
+    "panel": "Since 1992",
+    "alt": "Bright, calm podiatry treatment room with an empty patient chair and soft morning light through the window",
+    "h2_html": "Wynnum feet <span class=\"thin\">since 1992.</span>",
+    "lead": "An accredited clinic on the corner of Bay Terrace and Pine St, with parking out the back. We treat babies to the elderly.",
+    "stats": [
+      { "n": "1992", "t": "Caring for Wynnum feet" },
+      { "n": "11", "t": "Services, from nails to orthotics" },
+      { "n": "5", "t": "Medicare EPC visits, if eligible" }
+    ]
+  },
+  "reviews_source": "wynnumpodiatry.com",
+  "reviews": [],
+  "final": {
+    "h2_html": "Book your <span class=\"thin\">next visit.</span>",
+    "cta": "Book now",
+    "line_html": "Prefer to talk? Call <a href=\"tel:+61738930655\">(07) 3893 0655</a> in clinic hours.",
+    "small": "HICAPS claims on the spot. Medicare EPC, DVA, HCF More for Feet and NDIS registered.",
+    "alt": "A few pairs of everyday shoes and a custom orthotic insole on a timber bench in soft daylight"
+  },
+  "footer_html": "72 Pine St, Wynnum QLD 4178, parking at the back. Mon, Wed, Fri 8 to 5, Tue 8 to 7, Thu 7:30 to 5, every second Sat 8 to 2. <a href=\"tel:+61738930655\">(07) 3893 0655</a>.",
+  "system_page_line": "What the clinic sees: every booking from the website chat lands here, clinic and home visits.",
+  "bubble": {
+    "long": "Hi! Want to book in, at the clinic or at home? I can help right now.",
+    "short": "Book an appointment here 👋"
+  }
+}

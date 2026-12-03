@@ -1,0 +1,30 @@
+{
+  "hero.jpg": {
+    "w": 1920, "h": 1088,
+    "prompt": "Wide calm photograph of a quiet bayside street in Sandgate, Brisbane at early morning, timber Queenslander houses with tin roofs, frangipani and palm trees, glimpse of Moreton Bay water in the distance, soft golden natural light, clear sky, no people, no vehicles with badges, no text, no logos, no signage, photorealistic, 35mm, shallow haze"
+  },
+  "card-burst.jpg": {
+    "w": 768, "h": 960,
+    "prompt": "Close-up photograph of a split copper water pipe under a kitchen sink with water spraying out, droplets caught in natural window light, wet cabinet floor, a red-handled shut-off valve nearby, no people, no text, no logos, no brand names, photorealistic, shallow depth of field"
+  },
+  "card-drain.jpg": {
+    "w": 768, "h": 960,
+    "prompt": "Close-up photograph of a high-pressure drain jetter hose coiled on a reel beside an open outdoor drain inspection opening in a grassy Brisbane backyard, wet concrete, soft daylight, no people, no text, no logos, no brand names, photorealistic, shallow depth of field"
+  },
+  "card-bathroom.jpg": {
+    "w": 768, "h": 960,
+    "prompt": "Bathroom mid-renovation, freshly waterproofed shower recess with grey membrane, stacks of new white tiles and a tiling trowel on the floor, natural light from a small louvre window, no people, no text, no logos, no brand names, photorealistic, shallow depth of field"
+  },
+  "card-gas.jpg": {
+    "w": 768, "h": 960,
+    "prompt": "Close-up photograph of a gloved hand tightening a brass gas fitting on a yellow gas line beside an outdoor gas hot water unit on a weatherboard wall, natural daylight, only the gloved hand visible, no face, no text, no logos, no brand names, photorealistic, shallow depth of field"
+  },
+  "story.jpg": {
+    "w": 1536, "h": 960,
+    "prompt": "Plain white work ute with a ladder rack and a toolbox in the tray, parked on a quiet street near the Sandgate foreshore in early morning light, calm bay water and a timber jetty in the background, pandanus trees, no people, no badges, no text, no logos, no signage, plain number plate area blurred, photorealistic, 35mm"
+  },
+  "final.jpg": {
+    "w": 1280, "h": 960,
+    "prompt": "Newly renovated modern bathroom with a frameless glass shower, white subway tiles, a brushed brass shower mixer and a timber vanity, soft morning light through a frosted window, clean and bright, no people, no text, no logos, no brand names, photorealistic, interior photography"
+  }
+}

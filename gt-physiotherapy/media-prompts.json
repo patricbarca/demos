@@ -1,0 +1,37 @@
+{
+  "hero.jpg": {
+    "w": 1920,
+    "h": 1088,
+    "prompt": "Calm wide photograph of a bright Queenslander home veranda in Brisbane in soft morning light, timber floorboards, white painted railings, a cane armchair with a folded towel, a rolled exercise mat and a set of light blue resistance bands on a small side table, leafy green garden and frangipani tree beyond, gentle shadows, airy and peaceful, natural light, shallow depth of field, editorial photography, no people, no text, no logos"
+  },
+  "card-pain.jpg": {
+    "w": 768,
+    "h": 960,
+    "prompt": "Close-up photograph of a portable physiotherapy treatment table in a bright home living room, crisp white towel folded on the padded top, a roll of kinesiology tape and a small massage ball beside it, soft daylight from a window, warm timber floor, calm clinical but homely mood, shallow depth of field, natural light, no people, no text, no logos"
+  },
+  "card-surgery.jpg": {
+    "w": 768,
+    "h": 960,
+    "prompt": "Photograph of a pair of aluminium forearm crutches leaning against a light grey sofa in a sunny Brisbane living room, a small ice pack and a glass of water on a timber coffee table, indoor plants, soft natural window light, quiet recovery-at-home mood, shallow depth of field, no people, no text, no logos"
+  },
+  "card-balance.jpg": {
+    "w": 768,
+    "h": 960,
+    "prompt": "Photograph of a modern lightweight walking frame with wheels standing in a tidy hallway of a Queensland home, polished timber floor, a sturdy wooden chair and a handrail along the wall, warm morning light through a doorway, safe and independent mood, shallow depth of field, natural light, no people, no text, no logos"
+  },
+  "card-hydro.jpg": {
+    "w": 768,
+    "h": 960,
+    "prompt": "Photograph of a warm indoor hydrotherapy pool with gentle steam over clear turquoise water, blue foam kickboards and a pool noodle resting on the tiled edge, stainless steel handrail and steps into the water, soft daylight from high windows, calm and inviting, shallow depth of field, no people, no text, no logos, no signage"
+  },
+  "story.jpg": {
+    "w": 1536,
+    "h": 960,
+    "prompt": "Wide photograph of a portable physio treatment table set up in a bright Queenslander living room in Brisbane, folded white towel on the table, blue and green resistance bands and a small set of hand weights on a woven rug, tall timber-framed windows with louvres open to a leafy garden, afternoon sunlight, warm homely and professional mood, natural light, editorial photography, no people, no text, no logos"
+  },
+  "final.jpg": {
+    "w": 1280,
+    "h": 960,
+    "prompt": "Photograph of a warm indoor hydrotherapy pool in soft morning light, calm clear turquoise water with gentle ripples, a few blue foam kickboards floating near the tiled edge, stainless steel handrail, light streaming through high windows, peaceful and restorative mood, natural light, shallow depth of field, no people, no text, no logos, no signage"
+  }
+}

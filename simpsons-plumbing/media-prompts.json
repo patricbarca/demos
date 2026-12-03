@@ -1,0 +1,37 @@
+{
+  "hero.jpg": {
+    "w": 1920,
+    "h": 1088,
+    "prompt": "Wide calm photograph of a quiet suburban street in Moreton Bay, Queensland, in soft morning light: low-set brick and weatherboard family homes with Colorbond roofs and gutters, neat lawns, a gum tree and a frangipani, clear pale blue sky, gentle shadows, natural colours, shallow haze, editorial real-estate photography, no people, no vehicles with signage, no text, no logos, no brand names"
+  },
+  "card-hot.jpg": {
+    "w": 768,
+    "h": 960,
+    "prompt": "Close-up photograph of a plain white gas hot water unit mounted on a pale brick outside wall of a Queensland home, copper pipes and a brass valve entering the base, soft afternoon light, slight shadow from an eave, realistic detail, natural colours, no people, no text, no labels, no logos, no brand names"
+  },
+  "card-drain.jpg": {
+    "w": 768,
+    "h": 960,
+    "prompt": "Photograph of an open round stormwater drain inspection point in a backyard concrete path, a coiled black drain camera cable and a high-pressure jetting hose lying beside it on the concrete, garden edge with grass, overcast natural light, realistic detail, no people, no hands, no text, no logos, no brand names"
+  },
+  "card-gas.jpg": {
+    "w": 768,
+    "h": 960,
+    "prompt": "Close-up photograph of a gloved hand tightening a brass gas fitting on a copper gas line with an adjustable spanner, beside a plain silver gas meter on a brick wall, natural daylight, shallow depth of field, only the gloved hand visible, no face, no body, no text, no labels, no logos, no brand names"
+  },
+  "card-reno.jpg": {
+    "w": 768,
+    "h": 960,
+    "prompt": "Photograph of a bathroom renovation in progress in a Queensland home: new white wall tiles half finished, exposed copper and PEX water pipes stubbed out of the wall for a vanity and shower, a level and tile spacers on a timber plank, soft window light, realistic, no people, no text, no logos, no brand names"
+  },
+  "story.jpg": {
+    "w": 1536,
+    "h": 960,
+    "prompt": "Wide photograph of a plain white gas hot water unit mounted on the outside wall of a Queensland brick home, with neat copper pipes and a garden tap below, lush green garden and a lawn edge, warm afternoon light, calm suburban feel, realistic detail, natural colours, no people, no text, no labels, no logos, no brand names"
+  },
+  "final.jpg": {
+    "w": 1280,
+    "h": 960,
+    "prompt": "Photograph of a freshly renovated bathroom: floating timber vanity with a white basin, chrome mixer tap, white subway tiles, a round mirror edge, a green plant on the bench, soft natural window light, clean and bright, realistic interior photography, no people, no reflections of people, no text, no logos, no brand names"
+  }
+}

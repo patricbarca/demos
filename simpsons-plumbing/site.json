@@ -1,0 +1,82 @@
+{
+  "_sources": "All facts from simpsonsplumbing.com.au (leads/tanda-1/investigacion/simpsons-plumbing.json, read 03-12-2026). Reviews and the 4.8 Google rating come from the reviews widget on their home page. Their site also says '30 years', which clashes with 'since 2000', so only 'since 2000' is used.",
+  "name": "Simpson's Plumbing & Maintenance Service",
+  "short_name": "SIMPSON'S",
+  "tagline_small": "Plumbing · Dakabin",
+  "monogram": "SP",
+  "region": "North Brisbane",
+  "official_url": "https://www.simpsonsplumbing.com.au/",
+  "official_domain": "simpsonsplumbing.com.au",
+  "demo_id": "simpsons-plumbing-maintenance-45e120",
+  "colors": { "dark": "#1f4360", "line": "#285d8f", "accent": "#fcd263" },
+  "nav_services": "Services",
+  "hero_pos": "62% 50%",
+  "hero_pos_m": "70% 50%",
+  "rating": { "value": 4.8, "count": null, "url": "https://maps.app.goo.gl/4e5UuJ9ASHrndj4P7", "source_note": "simpsonsplumbing.com.au" },
+  "hero": {
+    "h1_html": "Family plumbers,<br>since 2000.",
+    "lead": "Plumbing, gas, hot water and renovations across North Brisbane and Moreton Bay. Free quotes and no call-out fee.",
+    "after": "Answers in seconds, even on weekends. It books the job for you."
+  },
+  "finder": {
+    "title": "What's going on?",
+    "sub": "Tap one. We'll tell you what happens next.",
+    "cards": [
+      { "k": "hot", "label": "No hot water", "text": "We install, repair and replace electric, gas, solar and heat pump systems. All major brands.", "q": "I've got no hot water" },
+      { "k": "drain", "label": "Blocked drain", "text": "We find it with a drain camera, then clear it with an electric eel or high-pressure jetting.", "q": "I've got a blocked drain" },
+      { "k": "gas", "label": "Gas fitting", "text": "Licensed gas fitting: cooktops, heaters and hot water, plus gas leak detection and repairs.", "q": "I need a gas fitter" },
+      { "k": "reno", "label": "Bathroom renovation", "text": "Bathrooms, kitchens and laundries, from the plumbing to the fixtures. QBCC licence 40605.", "q": "I'd like a quote on a bathroom renovation" }
+    ]
+  },
+  "system": {
+    "h2_html": "<span class=\"nb\">Open on weekends.</span> <span class=\"thin nb\">Online, at least.</span>",
+    "chips": [
+      { "icon": "fast", "text": "Replies in seconds, 7 days" },
+      { "icon": "book", "text": "Books Monday's jobs on the weekend" },
+      { "icon": "chat", "text": "Answers quote and service questions" }
+    ],
+    "lock_day": "Saturday",
+    "lock_time": "10:12",
+    "banner": "Sorry to hear. We're closed on weekends, but I can book a plumber for Monday. Is it gas or electric?",
+    "seed": [
+      { "who": "out", "t": "10:12 am", "text": "Hot water's gone cold. Narangba. Are you open today?" },
+      { "who": "in", "t": "10:12 am", "text": "Sorry to hear. We're closed on weekends, but I can book a plumber for Monday. Is it gas or electric?" }
+    ],
+    "live": [
+      { "who": "out", "t": "10:13 am", "text": "Gas" },
+      { "who": "in", "t": "10:13 am", "text": "Got it. Monday I have *7:00am* or *9:30am*. Which suits?" },
+      { "who": "out", "t": "10:14 am", "text": "7am please. Karen, 0491 570 158" },
+      { "who": "in", "t": "10:14 am", "text": "Booked: gas hot water, *Monday 7:00am*, Narangba. No call-out fee, Karen." }
+    ]
+  },
+  "story": {
+    "panel": "Since 2000",
+    "alt": "Gas hot water unit mounted on the outside wall of a Queensland brick home, with copper pipes and a garden tap in afternoon light",
+    "h2_html": "Family owned, <span class=\"thin\">since 2000.</span>",
+    "lead": "A family business from Dakabin, looking after homes across North Brisbane and Moreton Bay. Fully licensed, including QBCC and gas.",
+    "stats": [
+      { "n": "$0", "t": "Call-out fee" },
+      { "n": "Free", "t": "Quotes, priced upfront" },
+      { "n": "4.8", "t": "Google rating", "src": "shown on simpsonsplumbing.com.au" }
+    ]
+  },
+  "reviews_source": "simpsonsplumbing.com.au",
+  "reviews": [
+    { "q": "We've used Simpson's Plumbing for 2 jobs. Both times they have been great to deal with. Turned up on time, good communication, fair price, quality work.", "by": "Andrew C" },
+    { "q": "Tree stump removal people broke my water main 4pm and although they were busy they rang around and one of boys was there ASAP and had the job fixed by 5.00 that afternoon. Fast and professional.", "by": "Andrea McCoy" },
+    { "q": "Reliable and Quality work carried out. prompt and straight forward quoting great experience and highly recommend plumbers", "by": "DeFelice Carpentry" }
+  ],
+  "final": {
+    "h2_html": "Tell us <span class=\"thin\">what's going on.</span>",
+    "cta": "Ask us now",
+    "line_html": "Prefer to talk? Call <a href=\"tel:+61408250215\">0408 250 215</a>, Monday to Friday, 7am to 5pm.",
+    "small": "Free quotes, no call-out fee and upfront pricing. Pay by EFT once the job is done.",
+    "alt": "Freshly renovated bathroom with a new vanity, chrome mixer tap and white tiles in soft window light"
+  },
+  "footer_html": "Dakabin QLD 4503. North Brisbane and Moreton Bay. Monday to Friday, 7am to 5pm. QBCC Licence 40605. <a href=\"tel:+61408250215\">0408 250 215</a>.",
+  "system_page_line": "What the office sees on Monday: every job the website chat booked over the weekend.",
+  "bubble": {
+    "long": "Hi! No hot water, a blocked drain or a reno in mind? Tell me what's going on and I'll book you in.",
+    "short": "Need a plumber? Ask me here 👋"
+  }
+}

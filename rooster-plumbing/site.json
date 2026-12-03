@@ -1,0 +1,83 @@
+{
+  "_sources": "All facts from roosterplumbing.com.au (leads/tanda-1/investigacion/rooster-plumbing.json, read 03-12-2026). One testimonial on the home page; no Google rating or opening hours are published there.",
+  "name": "Rooster Plumbing",
+  "short_name": "ROOSTER",
+  "tagline_small": "Plumbing & Bathrooms · Sandgate",
+  "monogram": "RP",
+  "region": "Sandgate",
+  "official_url": "https://www.roosterplumbing.com.au/",
+  "official_domain": "roosterplumbing.com.au",
+  "demo_id": "rooster-plumbing-a97d9c",
+  "colors": { "dark": "#5E0000", "line": "#8B0000", "accent": "#F5CB11" },
+  "nav_services": "Services",
+  "hero_pos": "62% 50%",
+  "hero_pos_m": "70% 50%",
+  "rating": null,
+  "hero": {
+    "h1_html": "Burst pipe at 2am?<br>We're on it.",
+    "lead": "Family-owned plumbers and bathroom renovators in Sandgate since 2017. Emergency call outs 24/7.",
+    "after": "Answers in seconds, day or night. It books the job for you."
+  },
+  "finder": {
+    "title": "What's going on?",
+    "sub": "Tap one. We'll tell you what happens next.",
+    "cards": [
+      { "k": "burst", "label": "Burst pipe or leak", "urgent": true, "text": "Turn the water off at the mains if it's safe, then tell us where you are. Emergency call outs 24/7.", "q": "I've got a burst pipe" },
+      { "k": "drain", "label": "Blocked drain", "text": "Sandgate's blocked drain specialists. We clear it with a 5000 PSI jetter, drain snakes and eels.", "q": "I've got a blocked drain" },
+      { "k": "bathroom", "label": "Bathroom reno", "text": "Full renos, shower re-waterproofing and retiling, or a quick facelift. Planning through to QBCC paperwork.", "q": "I'd like a quote for a bathroom renovation" },
+      { "k": "gas", "label": "Gas fitting", "text": "Gas appliances, hot water, BBQ points, gas lines and safety checks. Smell gas? Tell us now.", "q": "I need a gas fitter" }
+    ]
+  },
+  "system": {
+    "h2_html": "<span class=\"nb\">On the tools?</span> <span class=\"thin nb\">It still answers.</span>",
+    "chips": [
+      { "icon": "fast", "text": "Replies in seconds, 24/7" },
+      { "icon": "urgent", "text": "Emergency? Tell us here, 24/7" },
+      { "icon": "book", "text": "Books a time that suits you" }
+    ],
+    "lock_day": "Monday",
+    "lock_time": "9:42",
+    "banner": "Sorry to hear. Is water still running? If so, turn it off at the mains and I'll send the on-call plumber now.",
+    "seed": [
+      { "who": "out", "t": "9:41 pm", "text": "Shower's leaking through the wall. Brighton" },
+      { "who": "in", "t": "9:42 pm", "text": "Sorry to hear. Is water still running? If so, turn it off at the mains and I'll send the on-call plumber now." }
+    ],
+    "live": [
+      { "who": "out", "t": "9:42 pm", "text": "Only when we shower. Can wait" },
+      { "who": "in", "t": "9:42 pm", "text": "Then I can book a leak check tomorrow: *7:30am* or *1:00pm*?" },
+      { "who": "out", "t": "9:43 pm", "text": "7:30. Dave, 0491 570 159" },
+      { "who": "in", "t": "9:43 pm", "text": "Booked for *Tuesday 7:30am*. The team will text to confirm." }
+    ]
+  },
+  "story": {
+    "panel": "Since 2017",
+    "alt": "Plain white work ute with a ladder rack parked on a quiet street near the Sandgate foreshore in early morning light",
+    "h2_html": "Sandgate local <span class=\"thin\">since 2017.</span>",
+    "lead": "A family-owned team looking after Sandgate, Brighton, Deagon, Shorncliffe and Bracken Ridge. Plumbing, gas fitting and bathroom renovations.",
+    "stats": [
+      { "n": "2017", "t": "Family-owned since" },
+      { "n": "30+", "unit": "yrs", "t": "Combined experience" },
+      { "n": "24/7", "t": "Emergency call outs" }
+    ]
+  },
+  "reviews_source": "roosterplumbing.com.au",
+  "reviews": [
+    {
+      "q": "Rooster Bathrooms did an amazing job renovating our two bathroom renovations in Brighton 4017. The team was professional, efficient, and delivered quality workmanship. We highly recommend them.",
+      "by": "Annabel, Brighton QLD 4017"
+    }
+  ],
+  "final": {
+    "h2_html": "Tell us <span class=\"thin\">what's going on.</span>",
+    "cta": "Ask us now",
+    "line_html": "Emergency? Call <a href=\"tel:+61408944251\">0408 944 251</a>, 24/7.",
+    "small": "QBCC licensed, insured and QBuild registered. Workmanship and warranties guaranteed.",
+    "alt": "Renovated bathroom with a frameless glass shower, white tiles and a brushed brass mixer in soft morning light"
+  },
+  "footer_html": "Sandgate QLD 4017. Sandgate, Brighton, Deagon, Shorncliffe, Bracken Ridge and Brisbane's northside. <a href=\"tel:+61408944251\">0408 944 251</a>, emergencies 24/7. <a href=\"mailto:roosterplumbing@outlook.com\">roosterplumbing@outlook.com</a>",
+  "system_page_line": "What the team sees on the phone: every job the website chat books lands here.",
+  "bubble": {
+    "long": "Hi! Burst pipe, blocked drain or a bathroom reno? Tell me what's going on and I'll book you in.",
+    "short": "Need a plumber? Ask me here 👋"
+  }
+}
