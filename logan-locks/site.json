@@ -1,0 +1,81 @@
+{
+  "_sources": "All facts from loganlocks.com.au (home, contact-us, emergency-24-hour, residential-domestic, commercial, service-locations; read 07-12-2026). Rating 5.0 from 8 Google reviews and the review quotes are shown word for word in the Google reviews widget on their homepage. No Google listing URL is published, so the pill links to a Google search. 'Within an hour' is quoted as 'usually', as they say it; never as a guarantee.",
+  "name": "Logan Locks",
+  "short_name": "LOGAN LOCKS",
+  "tagline_small": "Locksmiths · Logan",
+  "monogram": "LL",
+  "region": "Logan",
+  "official_url": "https://loganlocks.com.au/",
+  "official_domain": "loganlocks.com.au",
+  "demo_id": "logan-locks-4a8753",
+  "colors": { "dark": "#161616", "line": "#CC8229", "accent": "#ECB533" },
+  "hero_pos": "60% 50%",
+  "hero_pos_m": "70% 50%",
+  "rating": { "value": 5.0, "count": 8, "url": "https://www.google.com/search?q=Logan+Locks+locksmith+reviews", "source_note": "loganlocks.com.au" },
+  "nav_services": "Services",
+  "system_page_line": "What Kris sees: every job from the website chat lands here, with lockouts at the top.",
+  "hero": {
+    "h1_html": "Locked out?<br>We come to you.",
+    "lead": "Your local Logan locksmith. Lockouts, break-ins, re-keying and deadlocks, 24 hours a day, 7 days a week.",
+    "after": "Answers in seconds, day or night. Lockouts go straight to Kris."
+  },
+  "finder": {
+    "title": "What's happened?",
+    "sub": "Tap one. We'll tell you what happens next.",
+    "cards": [
+      { "k": "lockout", "label": "Locked out", "urgent": true, "text": "Tell us your suburb and a number to call. Lockouts go straight to Kris, 24/7, and he can usually be at your door within an hour.", "q": "I'm locked out" },
+      { "k": "breakin", "label": "Break-in", "urgent": true, "text": "If anyone is still there or you feel unsafe, call 000 first. Then tell us what's damaged and we'll come and secure it, 24/7.", "q": "We've had a break-in" },
+      { "k": "rekey", "label": "Re-key after moving", "text": "Just moved in? We re-key your locks so the old keys stop working. Free, no-pressure quote at a time that suits you.", "q": "I need my locks re-keyed" },
+      { "k": "deadlock", "label": "Deadlocks & digital locks", "text": "Deadlocks fitted to suit your insurer, or a Wi-Fi digital lock you can open from anywhere. We guarantee all our work.", "q": "I'd like deadlocks or a digital lock fitted" }
+    ]
+  },
+  "system": {
+    "h2_html": "<span class=\"nb\">Answers now.</span> <span class=\"thin nb\">Not later.</span>",
+    "chips": [
+      { "icon": "fast", "text": "Replies in seconds, 24/7" },
+      { "icon": "urgent", "text": "Locked out? Straight to Kris" },
+      { "icon": "book", "text": "Books re-keys and quotes" }
+    ],
+    "banner": "Welcome to the new place! Are you locked out or unable to lock up tonight? If so, tell me and I'll get Kris to you now.",
+    "seed": [
+      { "who": "out", "t": "9:41 pm", "text": "Need the locks re-keyed, just moved in. Browns Plains" },
+      { "who": "in", "t": "9:42 pm", "text": "Welcome to the new place! Are you locked out or unable to lock up tonight? If so, tell me and I'll get Kris to you now, 24/7." }
+    ],
+    "live": [
+      { "who": "out", "t": "9:42 pm", "text": "No, we can lock up fine" },
+      { "who": "in", "t": "9:42 pm", "text": "Then I can book Kris for tomorrow: *8:00am* or *1:00pm*? How many doors?" },
+      { "who": "out", "t": "9:43 pm", "text": "1pm, 3 doors. Sam, 0491 570 157" },
+      { "who": "in", "t": "9:43 pm", "text": "Booked for *Tuesday 1:00pm*, 3 doors. Kris will text to confirm. The quote is free." }
+    ]
+  },
+  "story": {
+    "panel": "Local to Logan",
+    "alt": "Plain white locksmith van parked on a quiet suburban street in Logan at dusk",
+    "h2_html": "Your local <span class=\"thin\">Logan locksmith.</span>",
+    "lead": "Our staff have over 15 years' experience plus 10 years working in Logan, Brisbane and the Gold Coast, with both security licences and trade qualifications.",
+    "stats": [
+      { "n": "24/7", "t": "Lockouts and break-ins" },
+      { "n": "15+ yrs", "t": "Staff experience" },
+      { "n": "5.0", "t": "On Google, 8 reviews" }
+    ]
+  },
+  "reviews_source": "Google, as shown on loganlocks.com.au",
+  "reviews": [
+    { "q": "Excellent efficient and friendly service. A pleasure to deal with after in the past trying to engage unreliable contractors. Thanks Logan Locks.", "by": "Andrea Carter" },
+    { "q": "We phoned Kris and he arrived immediately, we had a small job and he was extremely professional and completed the job for us, would highly recommend Kris for any works needed with Keys and Locks.", "by": "Louie Naumovski" },
+    { "q": "Kris was extremely helpful and very professional. Answered all of our questions and was very reasonable with price.", "by": "Vinnie Edirisinghe" },
+    { "q": "Professional and prompt service", "by": "Brooke Wilson" }
+  ],
+  "final": {
+    "h2_html": "Tell us <span class=\"thin\">what's happened.</span>",
+    "cta": "Ask us now",
+    "line_html": "Prefer to talk? Call Kris on <a href=\"tel:1800225625\">1800 225 625</a>, 24/7.",
+    "small": "Free, no-pressure quotes. We'll match any reasonable written quote for the same products, and we guarantee all our work.",
+    "alt": "Brass key blanks beside a key cutting machine on a workshop bench"
+  },
+  "footer_html": "Mobile locksmith across Logan, Brisbane and the Gold Coast: Logan Central, Springwood, Browns Plains, Beenleigh, Jimboomba and more. <a href=\"tel:1800225625\">1800 225 625</a>.",
+  "bubble": {
+    "long": "Hi! Locked out, had a break-in, or need your locks re-keyed? Tell me what's happened and I'll sort it.",
+    "short": "Need a locksmith? Ask me here 👋"
+  }
+}

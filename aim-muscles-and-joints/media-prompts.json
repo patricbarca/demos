@@ -1,0 +1,37 @@
+{
+  "hero.jpg": {
+    "w": 1920,
+    "h": 1088,
+    "prompt": "Calm wide photograph of a bright modern allied health clinic reception in suburban Brisbane, warm timber counter, a small potted fiddle leaf fig, soft morning light through large windows, a glimpse of a rehab gym with kettlebells and a foam roller rack in the background, clean white walls with a single deep red accent cushion on a bench, airy and welcoming, natural light, shallow depth of field, editorial photography, no people, no text, no logos, no signage"
+  },
+  "card-chiro.jpg": {
+    "w": 768,
+    "h": 960,
+    "prompt": "Photograph of a padded chiropractic treatment table in a bright clinic room, crisp white paper roll across the top, a folded white towel at one end, a spine model on a timber shelf behind, soft daylight from a window, calm clinical mood, shallow depth of field, natural light, no people, no text, no logos"
+  },
+  "card-massage.jpg": {
+    "w": 768,
+    "h": 960,
+    "prompt": "Photograph of a massage room in a clinic, treatment table with neatly folded white and charcoal towels, a small bottle of massage oil and a smooth wooden bowl on a side table, warm dim lighting from a lamp, a green plant in the corner, relaxing and professional mood, shallow depth of field, no people, no text, no logos"
+  },
+  "card-rehab.jpg": {
+    "w": 768,
+    "h": 960,
+    "prompt": "Photograph of a small bright rehabilitation gym, rubber floor, a row of kettlebells and dumbbells on a rack, resistance bands hanging on hooks, a plyo box and a foam roller, large window with morning light, clean and motivating mood, shallow depth of field, natural light, no people, no text, no logos, no brand names on equipment"
+  },
+  "card-recovery.jpg": {
+    "w": 768,
+    "h": 960,
+    "prompt": "Photograph of a quiet recovery corner in a sports clinic, a reclining padded lounge chair with a folded grey blanket, a pair of dark sleeve-style compression recovery boots resting empty on the floor beside it, a glass of water on a small table, soft daylight, calm restorative mood, shallow depth of field, no people, no legs, no text, no logos, no brand names"
+  },
+  "story.jpg": {
+    "w": 1536,
+    "h": 960,
+    "prompt": "Wide photograph of a modern integrated health clinic in Queensland, a treatment room with a padded table opening onto a bright rehab gym with kettlebells, resistance bands and a squat rack, polished concrete floor, large windows with afternoon sunlight and leafy trees outside, warm professional mood, natural light, editorial photography, no people, no text, no logos, no signage"
+  },
+  "final.jpg": {
+    "w": 1280,
+    "h": 960,
+    "prompt": "Photograph of a rolled black exercise mat, a foam roller and a folded white towel on a warm timber bench in a bright clinic, a single deep red water bottle beside them, soft morning light through a window, calm and inviting, shallow depth of field, natural light, no people, no text, no logos, no brand names"
+  }
+}

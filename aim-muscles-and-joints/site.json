@@ -1,0 +1,79 @@
+{
+  "_sources": "All facts from aimmusclesandjoints.com.au (home, /about-us/, /meet-the-team/, /contact-us/, /fees-and-payment-information/, /faqs/) and their public Cliniko booking page, read 07-12-2026. Research in leads/tanda-20261207/investigacion/aim-muscles-and-joints.md. The site shows no testimonials and no Google rating, so neither appears here. Colours from the logo PNG (#E2001A, #191817, #FCECA0) and site CSS (#AC2124). demo_id is a placeholder until the chat profile is created on the server.",
+  "name": "A.I.M Muscles and Joints",
+  "short_name": "A.I.M",
+  "tagline_small": "Muscles and Joints",
+  "monogram": "AIM",
+  "region": "Shailer Park, Logan",
+  "official_url": "https://www.aimmusclesandjoints.com.au/",
+  "official_domain": "aimmusclesandjoints.com.au",
+  "demo_id": "a-i-m-muscles-and-joints-933b9f",
+  "colors": { "dark": "#191817", "line": "#AC2124", "line_soft": "#FCECA0", "accent": "#E2001A" },
+  "nav_services": "Services",
+  "mq_title": "Chiro, massage, rehab and recovery",
+  "hero_pos": "60% 50%",
+  "hero_pos_m": "62% 50%",
+  "rating": null,
+  "hero": {
+    "h1_html": "Move better.<br>Feel better.",
+    "lead": "Chiropractic, remedial massage, rehab and NormaTec recovery under one roof in Shailer Park, opposite the Hyperdome.",
+    "after": "Ask anything and book in seconds, even on a Thursday or a Sunday."
+  },
+  "finder": {
+    "title": "What can we help with?",
+    "sub": "Tap one. We'll tell you how it works.",
+    "cards": [
+      { "k": "chiro", "label": "Chiropractic", "text": "Your first visit is a 30 to 45 minute assessment for $135, and it includes your first adjustment if it's appropriate.", "q": "I'd like to book a first chiro visit" },
+      { "k": "massage", "label": "Remedial massage", "text": "Remedial massage in 30, 60 or 90 minute sessions, from $75. You can claim your health fund rebate on the spot.", "q": "I'd like to book a massage" },
+      { "k": "rehab", "label": "Rehab and gym", "text": "Strength and mobility work in our fully equipped on-site rehab gym, with a clear plan to follow.", "q": "I'd like to ask about rehab" },
+      { "k": "recovery", "label": "NormaTec recovery", "text": "30 minute compression recovery sessions for $35. Not sure it suits you? Ask here and we'll check with the team.", "q": "I'd like to try NormaTec recovery" }
+    ]
+  },
+  "system": {
+    "h2_html": "<span class=\"nb\">Closed on Thursday.</span> <span class=\"thin nb\">Still answering.</span>",
+    "chips": [
+      { "icon": "fast", "text": "Replies in seconds, any time" },
+      { "icon": "chat", "text": "Answers health fund, Medicare and WorkCover questions" },
+      { "icon": "book", "text": "Books the right appointment type" }
+    ],
+    "lock_day": "Thursday",
+    "lock_time": "8:21",
+    "banner": "Yes. With a GP Chronic Condition Management Plan, Medicare covers most of it and the gap is $54 a session.",
+    "seed": [
+      { "who": "out", "t": "8:20 pm", "text": "Hi, my GP gave me a care plan. Can I use it for chiro with you?" },
+      { "who": "in", "t": "8:21 pm", "text": "Yes. With a GP Chronic Condition Management Plan, Medicare covers most of it and the gap is $54 a session. Your GP arranges the referral before your first visit." }
+    ],
+    "live": [
+      { "who": "out", "t": "8:21 pm", "text": "Great. Anything Friday morning?" },
+      { "who": "in", "t": "8:21 pm", "text": "Dr Luke has *Friday 8:00am* or *Friday 10:30am* for an initial assessment (30 to 45 min). Which suits?" },
+      { "who": "out", "t": "8:22 pm", "text": "8am. Sam, 0491 570 156" },
+      { "who": "in", "t": "8:22 pm", "text": "Booked: *Friday 8:00am* with Dr Luke. Please arrive 10 minutes early to fill in your forms, and bring your referral and any scans." }
+    ]
+  },
+  "story": {
+    "panel": "Integrated care",
+    "alt": "Bright rehabilitation gym with a treatment table, kettlebells and resistance bands, ready for the next session",
+    "h2_html": "Health and fitness, <span class=\"thin\">together.</span>",
+    "lead": "Dr Luke Attkins and Jessica Attkins built a hybrid clinic where allied health and fitness come together, with a fully equipped rehab gym on site.",
+    "stats": [
+      { "n": "5", "t": "Days a week, Saturday mornings too" },
+      { "n": "$54", "t": "Gap per session with a GP care plan" },
+      { "n": "3", "unit": "min", "t": "Walk from Loganholme Bus Station" }
+    ]
+  },
+  "reviews_source": "aimmusclesandjoints.com.au",
+  "reviews": [],
+  "final": {
+    "h2_html": "Book your <span class=\"thin\">next visit.</span>",
+    "cta": "Book now",
+    "line_html": "Prefer to talk? Call <a href=\"tel:+61733399305\">(07) 3339 9305</a>. Mon and Wed 7:30 to 7, Tue 8 to 7, Fri 7:30 to 5, Sat 8 to 12.",
+    "small": "All health funds accepted with rebates on the spot through HICAPS. We also see DVA, NDIS (self and plan managed) and WorkCover patients.",
+    "alt": "Rolled exercise mat, foam roller and a folded towel on a timber bench in a bright clinic"
+  },
+  "footer_html": "42 Bryants Road, Shailer Park QLD 4128, opposite the Hyperdome. Free on-street parking. Closed Thursday and Sunday. <a href=\"tel:+61733399305\">(07) 3339 9305</a>.",
+  "system_page_line": "What the clinic sees: every booking and question from the website chat lands here.",
+  "bubble": {
+    "long": "Hi! Want to book chiro, massage or NormaTec, or have a question about health funds or Medicare? I can help right now.",
+    "short": "Book or ask here 👋"
+  }
+}

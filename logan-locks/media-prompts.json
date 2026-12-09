@@ -1,0 +1,30 @@
+{
+  "hero.jpg": {
+    "w": 1920, "h": 1088,
+    "prompt": "Wide calm photograph of a quiet suburban street in Logan, Queensland at dusk, low-set brick homes with tiled roofs and neat front lawns, warm porch lights just switched on, jacaranda and gum trees, soft blue-hour sky, no people, no vehicles with badges, no text, no logos, no signage, photorealistic, 35mm, gentle haze"
+  },
+  "card-lockout.jpg": {
+    "w": 768, "h": 960,
+    "prompt": "Close-up photograph of a closed white front door of a brick Queensland home at night, a warm porch light above, a set of house keys visible through the narrow glass side panel lying on a hallway table inside, moody evening light, no people, no text, no logos, no brand names, no house numbers, photorealistic, shallow depth of field"
+  },
+  "card-breakin.jpg": {
+    "w": 768, "h": 960,
+    "prompt": "Close-up photograph of a splintered timber door frame around a forced deadbolt strike plate, wood chips on the doormat, cool morning daylight, no people, no text, no logos, no brand names, photorealistic, shallow depth of field"
+  },
+  "card-rekey.jpg": {
+    "w": 768, "h": 960,
+    "prompt": "Close-up photograph of a disassembled brass pin tumbler lock cylinder on a clean workbench mat, tiny brass pins and springs laid out in a row, fine tweezers and a new key beside them, soft daylight from a window, no people, no text, no logos, no brand names, photorealistic, macro, shallow depth of field"
+  },
+  "card-deadlock.jpg": {
+    "w": 768, "h": 960,
+    "prompt": "Close-up photograph of a gloved hand tightening a screw on a new satin chrome deadbolt fitted to a white timber front door, a cordless drill blurred in the background, natural daylight, only the gloved hand visible, no face, no text, no logos, no brand names, photorealistic, shallow depth of field"
+  },
+  "story.jpg": {
+    "w": 1536, "h": 960,
+    "prompt": "Plain white work van with its side door open showing tidy shelves of locks, key blanks and tools, parked on a quiet suburban street in Logan, Queensland at dusk, low-set brick homes and gum trees behind, no people, no badges, no text, no logos, no signage, number plate area blurred, photorealistic, 35mm"
+  },
+  "final.jpg": {
+    "w": 1280, "h": 960,
+    "prompt": "Brass key blanks hanging on a pegboard beside a key cutting machine on a workshop bench, a freshly cut key in the clamp, warm amber workshop light, no people, no text, no logos, no brand names, photorealistic, shallow depth of field"
+  }
+}

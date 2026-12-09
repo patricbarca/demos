@@ -1,0 +1,37 @@
+{
+  "hero.jpg": {
+    "w": 1920,
+    "h": 1088,
+    "prompt": "Calm wide photograph of a bright modern physiotherapy clinic reception and gym in suburban Brisbane, soft morning light through large windows, a padded treatment table with a folded white towel, a rack of free weights, a rolled exercise mat and green resistance bands on a timber bench, navy blue and fresh green accents, potted plants, airy and welcoming, natural light, shallow depth of field, editorial photography, no people, no text, no logos"
+  },
+  "card-pain.jpg": {
+    "w": 768,
+    "h": 960,
+    "prompt": "Close-up photograph of a physiotherapy treatment table in a bright clinic room, crisp white towel folded on the navy padded top, a foam roller, a roll of kinesiology tape and a small massage ball beside it, soft daylight from a window, calm and professional mood, shallow depth of field, natural light, no people, no text, no logos"
+  },
+  "card-rehab.jpg": {
+    "w": 768,
+    "h": 960,
+    "prompt": "Photograph of a tidy rehabilitation gym corner in a physiotherapy clinic, a rack of coloured dumbbells, a kettlebell, a balance board and green resistance bands hanging on a wall hook, rubber gym floor, a stationary exercise bike in soft focus behind, warm morning light, motivating but calm mood, shallow depth of field, no people, no text, no logos, no brand names"
+  },
+  "card-kids.jpg": {
+    "w": 768,
+    "h": 960,
+    "prompt": "Photograph of a bright children's physiotherapy play area, soft foam blocks in green and navy blue, a large exercise ball, a low balance beam and a colourful play mat on the floor, small wooden toys on a shelf, gentle daylight from a window, cheerful and safe mood, shallow depth of field, no people, no text, no logos"
+  },
+  "card-hydro.jpg": {
+    "w": 768,
+    "h": 960,
+    "prompt": "Photograph of a warm indoor hydrotherapy pool with gentle steam over clear turquoise water, blue foam kickboards and a pool noodle resting on the tiled edge, stainless steel handrail and steps into the water, soft daylight from high windows, calm and inviting, shallow depth of field, no people, no text, no logos, no signage"
+  },
+  "story.jpg": {
+    "w": 1536,
+    "h": 960,
+    "prompt": "Wide photograph of a bright family physiotherapy clinic gym in Queensland, two padded treatment tables with folded white towels, a wall of free weights and resistance bands, exercise balls and mats along one side, large windows with afternoon sunlight and leafy trees outside, navy and green accents, warm welcoming and professional mood, natural light, editorial photography, no people, no text, no logos"
+  },
+  "final.jpg": {
+    "w": 1280,
+    "h": 960,
+    "prompt": "Photograph of a warm indoor hydrotherapy pool in soft morning light, calm clear turquoise water with gentle ripples, a few blue foam kickboards floating near the tiled edge, stainless steel handrail, light streaming through high windows, peaceful and restorative mood, natural light, shallow depth of field, no people, no text, no logos, no signage"
+  }
+}

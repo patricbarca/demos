@@ -1,0 +1,79 @@
+{
+  "_sources": "All facts from rothwellphysio.com.au (home, about-us-new, contact-us, FAQ, hydrotherapy, gym-exercise-programs, kids-physiotherapy; research in leads/tanda-20261207/investigacion/rothwell-physiotherapy.md, read 07-12-2026). The site shows no testimonials and no Google rating, so both are left out. Colours from the logo PNG. demo_id is a placeholder until the chat profile is created on the server (not done: needs Pat's go-ahead). LOCAL ONLY: real business, do not publish without their permission.",
+  "name": "Rothwell Physiotherapy",
+  "short_name": "ROTHWELL",
+  "tagline_small": "Physiotherapy · Moreton Bay",
+  "monogram": "RP",
+  "region": "Rothwell, Moreton Bay",
+  "official_url": "https://rothwellphysio.com.au/",
+  "official_domain": "rothwellphysio.com.au",
+  "demo_id": "rothwell-physiotherapy-de371e",
+  "colors": { "dark": "#00305c", "line": "#004b8d", "accent": "#7ac142" },
+  "nav_services": "Services",
+  "mq_title": "Physio, exercise physiology and hydro",
+  "hero_pos": "60% 50%",
+  "hero_pos_m": "62% 50%",
+  "rating": null,
+  "hero": {
+    "h1_html": "Moreton Bay's family<br>physio clinic.",
+    "lead": "Physio and exercise physiology for adults and kids, with a fully equipped gym and warm-water hydrotherapy. No GP referral needed.",
+    "after": "Book in seconds, day or night, even on weekends."
+  },
+  "finder": {
+    "title": "What can we help with?",
+    "sub": "Tap one. We'll tell you how it works.",
+    "cards": [
+      { "k": "pain", "label": "Back, neck or joint pain", "text": "Book straight in with one of our physios. No referral needed for private patients, and you can claim on the spot with HICAPS.", "q": "I'd like to book for back pain" },
+      { "k": "rehab", "label": "Sport, work or post-surgery", "text": "Rehab with our physios and exercise physiologist, plus a program in our fully equipped gym. WorkCover and CTP are billed direct.", "q": "I need rehab after an injury" },
+      { "k": "kids", "label": "Babies and kids", "text": "From babies and toddlers to sport and dance. We're Better Start and NDIS approved for kids with disabilities.", "q": "I'd like to book for my child" },
+      { "k": "hydro", "label": "Hydrotherapy", "text": "One-on-one sessions in a warm, indoor hydrotherapy centre at Redcliffe. You don't need to be able to swim.", "q": "I'd like to ask about hydrotherapy" }
+    ]
+  },
+  "system": {
+    "h2_html": "<span class=\"nb\">Clinic's closed.</span> <span class=\"thin nb\">You still get booked.</span>",
+    "chips": [
+      { "icon": "fast", "text": "Replies in seconds, any time" },
+      { "icon": "book", "text": "Books inside clinic hours" },
+      { "icon": "chat", "text": "Answers referral, HICAPS and NDIS questions" }
+    ],
+    "lock_day": "Saturday",
+    "lock_time": "7:40",
+    "banner": "Sorry to hear. No referral needed if you're paying privately. Have you been to us before?",
+    "seed": [
+      { "who": "out", "t": "7:39 pm", "text": "Hi, I've hurt my back at the gym. Do I need a GP referral to come in?" },
+      { "who": "in", "t": "7:40 pm", "text": "Sorry to hear. No referral needed if you're paying privately. Have you been to us before?" }
+    ],
+    "live": [
+      { "who": "out", "t": "7:40 pm", "text": "No, first time. I'm with Medibank" },
+      { "who": "in", "t": "7:40 pm", "text": "Great, we're a Medibank preferred provider and claim on the spot with HICAPS. I have *Monday 7:30am* or *Tuesday 5:15pm*. Which suits?" },
+      { "who": "out", "t": "7:41 pm", "text": "Monday 7:30. Sam, 0491 570 158" },
+      { "who": "in", "t": "7:41 pm", "text": "Booked: *Monday 7:30am*, new patient. We're at Unit T4.03, 743-757 Deception Bay Rd. Bring your health fund card. See you then, Sam!" }
+    ]
+  },
+  "story": {
+    "panel": "Family owned",
+    "alt": "Bright physiotherapy clinic gym with a treatment table, free weights and resistance bands, ready for the next session",
+    "h2_html": "Family owned, <span class=\"thin\">Moreton Bay local.</span>",
+    "lead": "A family owned clinic on Brisbane's northside, near the Anzac Ave and Deception Bay Rd roundabout. Physio and exercise physiology for adults and children, home visits, exercise classes and hydrotherapy.",
+    "stats": [
+      { "n": "14", "t": "Physios and exercise physiologists" },
+      { "n": "6:30", "unit": "pm", "t": "Open late, Monday to Thursday" },
+      { "n": "NDIS", "t": "Registered provider" }
+    ]
+  },
+  "reviews_source": "rothwellphysio.com.au",
+  "reviews": [],
+  "final": {
+    "h2_html": "Book your <span class=\"thin\">first visit.</span>",
+    "cta": "Book now",
+    "line_html": "Prefer to talk? Call <a href=\"tel:+61732042193\">(07) 3204 2193</a>, Monday to Thursday 7:30am to 6:30pm, Friday to 4:30pm.",
+    "small": "No referral needed for private patients. HICAPS on the spot, preferred provider for Medibank and BUPA, plus Medicare (GPCCMP), NDIS, DVA, WorkCover and CTP.",
+    "alt": "Warm indoor hydrotherapy pool with floating kickboards and a handrail in soft light"
+  },
+  "footer_html": "Unit T4.03, 743-757 Deception Bay Rd, Rothwell QLD 4022. Monday to Thursday 7:30am to 6:30pm, Friday 7:30am to 4:30pm. <a href=\"tel:+61732042193\">(07) 3204 2193</a> · <a href=\"mailto:contact@rothwellphysio.com.au\">contact@rothwellphysio.com.au</a>.",
+  "system_page_line": "What the clinic sees: every booking from the website chat lands here.",
+  "bubble": {
+    "long": "Hi! Want to book with one of our physios, or have a question about referrals, HICAPS or NDIS? I can help right now.",
+    "short": "Book an appointment here 👋"
+  }
+}
